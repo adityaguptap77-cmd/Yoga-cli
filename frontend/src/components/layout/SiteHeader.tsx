@@ -4,34 +4,41 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../ui/Icon';
+import { buildWhatsAppHref } from '@/lib/whatsapp';
 
 const NAV = [
-  { href: '/services', label: 'Classes' },
-  { href: '/why-yovana', label: 'Why us' },
+  { href: '/services', label: 'Yoga' },
+  { href: '/services#sound-healing', label: 'Sound Healing' },
   { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Journal' },
+  { href: '/#gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Reviews' },
+  { href: '/blog', label: 'Journal' },
 ];
 
-export function BrandMark({ size = 30 }: { size?: number }) {
+export function BrandMark({ size = 34 }: { size?: number }) {
   return (
-    <svg className="brand-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="15" fill="#10302f" />
-      <path d="M16 6c3.3 3.5 4.3 7.4 0 14-4.3-6.6-3.3-10.5 0-14z" fill="#e9a23b" />
-      <path d="M6.5 12.5c4-.2 7.6 2.2 9.5 6.5-4.7 1.2-9.2.2-9.5-6.5z" fill="#7fb7ae" />
-      <path d="M25.5 12.5c-4-.2-7.6 2.2-9.5 6.5 4.7 1.2 9.2.2 9.5-6.5z" fill="#7fb7ae" />
+    <svg className="brand-mark" width={size} height={size} viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="17" fill="#1b2d24" />
+      <circle cx="18" cy="18" r="14.5" fill="none" stroke="#c29e67" strokeWidth="0.75" strokeOpacity="0.65" />
+      <path d="M18 7.5c3.2 3.8 4.1 7.8 0 14.5-4.1-6.7-3.2-10.7 0-14.5z" fill="#c29e67" />
+      <path d="M8.5 14.5c4-.2 7.5 2.2 9.5 6.4-4.7 1.1-9.1.1-9.5-6.4z" fill="#7e8c6e" />
+      <path d="M27.5 14.5c-4-.2-7.5 2.2-9.5 6.4 4.7 1.1 9.1.1 9.5-6.4z" fill="#7e8c6e" />
     </svg>
   );
 }
 
-export default function SiteHeader({ siteName }: { siteName: string }) {
+export default function SiteHeader({ siteName, whatsapp, phone }: { siteName: string; whatsapp?: string; phone?: string }) {
   const pathname = usePathname() || '/';
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const wrapRef = useRef<HTMLElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const wa = buildWhatsAppHref(whatsapp, phone);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+  const isActive = (href: string) => {
+    if (href.includes('#')) return false;
+    return pathname === href || pathname.startsWith(href + '/');
+  };
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -52,7 +59,7 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
   }, [open]);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 921px)');
+    const mq = window.matchMedia('(min-width: 981px)');
     const onChange = (m: MediaQueryListEvent) => { if (m.matches) setOpen(false); };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -63,7 +70,10 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
       <nav className="nav" aria-label="Main">
         <Link className="brand" href="/" aria-label={`${siteName} home`}>
           <BrandMark />
-          <span className="brand-name">{siteName}</span>
+          <span>
+            <span className="brand-name">{siteName}</span>
+            <span className="brand-sub">Yoga &amp; Sound</span>
+          </span>
         </Link>
         <ul className="nav-links">
           {NAV.map((l) => (
@@ -72,7 +82,9 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
             </li>
           ))}
         </ul>
-        <Link className="btn btn-primary btn-sm nav-cta" href="/contact">Free trial class</Link>
+        <div className="nav-actions">
+          <Link className="btn btn-primary btn-sm" href="/contact">Book a Session</Link>
+        </div>
         <button
           ref={toggleRef}
           className="nav-toggle"
@@ -88,12 +100,19 @@ export default function SiteHeader({ siteName }: { siteName: string }) {
       </nav>
       <div className="mobile-menu" id="mobile-menu">
         <ul>
-          <li><Link href="/" className={pathname === '/' ? 'is-active' : ''}>Home</Link></li>
+          <li><Link href="/" className={pathname === '/' ? 'is-active' : ''} onClick={() => setOpen(false)}>Home</Link></li>
           {NAV.map((l) => (
-            <li key={l.href}><Link href={l.href} className={isActive(l.href) ? 'is-active' : ''}>{l.label}</Link></li>
+            <li key={l.href}><Link href={l.href} className={isActive(l.href) ? 'is-active' : ''} onClick={() => setOpen(false)}>{l.label}</Link></li>
           ))}
-          <li><Link href="/contact" className="btn btn-primary">Book a free trial class</Link></li>
         </ul>
+        <div className="mobile-cta-row">
+          <Link href="/contact" className="btn btn-primary" onClick={() => setOpen(false)}>Book a Session</Link>
+          {wa.external ? (
+            <a href={wa.href} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp" onClick={() => setOpen(false)}>
+              <Icon name="whatsapp" size={18} /> WhatsApp Neha
+            </a>
+          ) : null}
+        </div>
       </div>
     </header>
   );

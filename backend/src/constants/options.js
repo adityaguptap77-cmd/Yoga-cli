@@ -1,14 +1,17 @@
 /** Allowed values for the booking form and admin dropdowns. The frontend reads these from GET /api/form-options. */
 
 const INTERESTS = [
-  'Hatha Foundations',
-  'Vinyasa Flow',
-  'Pranayama and Meditation',
-  'Back and Neck Care',
-  'Prenatal Yoga',
-  'Yoga Nidra',
-  'Private 1:1 Sessions',
-  'Corporate and Group Sessions',
+  'Yoga Therapy',
+  'Yoga for Women',
+  'Kids Yoga',
+  'Prenatal & Postnatal Yoga',
+  'Corporate Wellness',
+  'Meditation',
+  'Breathwork',
+  'Individual Sound Healing',
+  'Group Sound Bath',
+  'Meditation with Sound',
+  'Sound Healing Workshops & Events',
   'Not sure yet, help me choose',
 ];
 const LEVELS = ['Brand new to yoga', 'Some practice', 'Regular practitioner'];

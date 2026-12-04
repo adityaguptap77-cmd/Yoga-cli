@@ -5,7 +5,7 @@ import type { Comparison } from '@/lib/types';
  * your studio before publishing, and edit freely.
  */
 export const COMPARE: Comparison = {
-  columns: ['Yovana Yoga', 'Large chain studios', 'Free videos and apps'],
+  columns: ['Yovana Yog', 'Large chain studios', 'Free videos and apps'],
   rows: [
     {
       label: 'Teacher attention',

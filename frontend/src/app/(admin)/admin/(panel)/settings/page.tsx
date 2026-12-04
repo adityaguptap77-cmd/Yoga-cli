@@ -93,7 +93,7 @@ export default function SettingsPage() {
           <div className="field"><label htmlFor="s-fquote">Pull quote</label><textarea id="s-fquote" rows={2} maxLength={300} value={s.founder_quote} onChange={text('founder_quote')} /></div>
           <div className="field"><label htmlFor="s-fbio">Biography <span className="hint">(leave a blank line between paragraphs)</span></label><textarea id="s-fbio" rows={9} maxLength={3000} value={s.founder_bio} onChange={text('founder_bio')} /></div>
           <div className="grid-2">
-            <div><div className="cover-preview" style={{ maxWidth: 240, aspectRatio: '4/5' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={reset ? '/img/founder.svg' : shown} alt="Current founder photo" /></div></div>
+            <div><div className="cover-preview" style={{ maxWidth: 240, aspectRatio: '4/5' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={reset ? '/img/neha-sehgal.jpg' : shown} alt="Current founder photo" /></div></div>
             <div>
               <div className="field"><label htmlFor="s-fphoto">Replace photo <span className="hint">(JPG, PNG or WebP, up to 3 MB; portrait 4:5 looks best)</span></label>
                 <input ref={fileInput} id="s-fphoto" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => pick(e.target.files?.[0] || null)} /></div>

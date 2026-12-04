@@ -1,10 +1,11 @@
 const config = require('./config');
 const { createApp } = require('./app');
-const { seedBlogs } = require('./services/seed.service');
+const { seedBlogs, seedReviews } = require('./services/seed.service');
 const settingsModel = require('./models/settings.model');
 const mailer = require('./services/mailer');
 
 const seeded = seedBlogs();
+const seededReviews = seedReviews();
 const app = createApp();
 
 const server = app.listen(config.port, () => {
@@ -17,6 +18,7 @@ const server = app.listen(config.port, () => {
   console.log(`  Email (SMTP): ${mailer.isConfigured() ? 'configured' : 'NOT configured. Leads are saved, but no emails will be sent'}`);
   console.log(`  Website address (for email links and CORS): ${config.siteUrl}`);
   if (seeded) console.log(`  Seeded ${seeded} starter blog posts.`);
+  if (seededReviews) console.log(`  Seeded ${seededReviews} starter reviews.`);
   console.log('');
 });
 

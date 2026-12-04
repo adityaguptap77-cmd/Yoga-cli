@@ -18,7 +18,11 @@ export interface Settings {
   founder_photo: string;
 }
 
-export interface Faq { q: string; a: string }
+export interface Faq {
+  q: string;
+  a: string;
+  category?: 'First-Time Sessions' | 'Yoga Therapy' | 'Sound Healing' | 'Bookings & Schedule';
+}
 
 export interface PostSummary {
   id: number;
@@ -82,13 +86,40 @@ export interface Service {
   slug: string;
   title: string;
   icon: string;
-  tint: 'sage' | 'sand' | 'rose' | 'river' | 'deep';
-  span: string;
+  tint: 'cream' | 'sage' | 'sand' | 'forest';
+  featured?: boolean;
   duration: string;
   format: string;
   forWho: string;
   blurb: string;
   points: string[];
+  image?: string;
+}
+
+export interface SoundOffering {
+  slug: string;
+  title: string;
+  badge: string;
+  duration: string;
+  format: string;
+  blurb: string;
+  points: string[];
+}
+
+export interface GalleryItem {
+  id: string;
+  category: 'Yoga Therapy' | 'Sound Healing' | 'Workshops' | 'Sanctuary';
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
+  wide?: boolean;
+}
+
+export interface Qualification {
+  tag: string;
+  title: string;
+  detail: string;
 }
 
 export interface Comparison {

@@ -15,7 +15,7 @@ export default async function ReviewsPage() {
   const reviews = await getReviews();
   return (
     <>
-      <PageHero title="What our students say" lede="Honest words from the people who practise with us. Every review is read by a person before it appears here." />
+      <PageHero title="Client experiences &amp; reflections" lede="Honest words from people who have practised yoga therapy, breathwork, and sound healing with Neha." />
       <section className="section-tight">
         <div className="container">
           {reviews.length ? (

@@ -1,51 +1,132 @@
 import Link from 'next/link';
 import PageHero from '@/components/ui/PageHero';
 import CtaBand from '@/components/ui/CtaBand';
+import Icon from '@/components/ui/Icon';
 import { getSettings } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
-import { PRINCIPLES } from '@/content/home';
+import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { NEHA_APPROACH, NEHA_JOURNEY, NEHA_QUALIFICATIONS, PRINCIPLES } from '@/content/home';
 
 export async function generateMetadata() {
   const s = await getSettings();
   return buildMetadata({
-    title: `About ${s.site_name} and ${s.founder_name}`,
-    description: `Meet ${s.founder_name}, ${s.founder_title.toLowerCase()} at ${s.site_name} in ${s.city}, and the principles behind our small-batch yoga classes.`,
+    title: `About ${s.founder_name} — ${s.founder_title}`,
+    description: `Meet ${s.founder_name}, Yoga Therapist and Sound Healer behind ${s.site_name} in ${s.city}. Explore her journey, therapeutic approach, and qualifications.`,
     path: '/about',
   });
 }
 
 export default async function AboutPage() {
   const s = await getSettings();
+  const wa = buildWhatsAppHref(s.whatsapp, s.phone, `Namaste ${s.founder_name.split(' ')[0]}, I would love to connect about a session at ${s.site_name}.`);
+
   return (
     <>
-      <PageHero title="A studio built so nobody gets lost at the back" lede="We teach yoga the way we wish it had been taught to us: slowly, specifically and without any performance." />
+      <PageHero
+        title={`${s.founder_name} — ${s.founder_title}`}
+        lede="Holding peaceful, deeply personal spaces where therapeutic yoga, conscious breath, and Himalayan sound healing come together."
+      />
+
       <section className="section-tight" aria-labelledby="founder-title">
         <div className="container founder">
           <div className="founder-photo">
             <div className="frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.founder_photo} alt={`${s.founder_name}, ${s.founder_title.toLowerCase()} at ${s.site_name}`} width={440} height={550} />
+              <img
+                src={s.founder_photo || '/img/neha-sehgal.jpg'}
+                alt={`${s.founder_name}, ${s.founder_title} at ${s.site_name}`}
+                width={800}
+                height={1000}
+              />
             </div>
           </div>
+
           <div className="founder-body">
+            <span className="eyebrow">Founder &amp; Guide</span>
             <h2 id="founder-title">{s.founder_name}</h2>
-            <p className="founder-role">{s.founder_title}</p>
+            <p className="founder-role">{s.founder_title} · {s.site_name}</p>
             {s.founder_quote ? <blockquote className="quote">&ldquo;{s.founder_quote}&rdquo;</blockquote> : null}
-            {s.founder_bio.split(/\n{2,}/).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
-            <p style={{ marginTop: '1.4rem' }}><Link className="btn btn-primary" href="/contact">Meet {s.founder_name} in a trial class</Link></p>
+            {s.founder_bio.split(/\n{2,}/).filter(Boolean).map((para, i) => (
+              <p key={i} style={{ color: 'var(--ink-2)' }}>{para}</p>
+            ))}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '1.5rem' }}>
+              <Link className="btn btn-primary" href="/contact">Book a Session with {s.founder_name.split(' ')[0]}</Link>
+              {wa.external ? (
+                <a className="btn btn-whatsapp" href={wa.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name="whatsapp" size={18} /> Message on WhatsApp
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
       </section>
-      <section className="section" aria-labelledby="values-title">
+
+      <section className="section section-sand" aria-labelledby="journey-story-title">
         <div className="container split">
           <div className="split-sticky">
-            <h2 id="values-title">What we hold ourselves to</h2>
-            <p className="lede">Four commitments we make to every student, from the first message to the hundredth class.</p>
+            <span className="eyebrow">Her Journey</span>
+            <h2 id="journey-story-title">From personal stillness to holding space for others</h2>
+            <p className="lede">How years of therapeutic study and vibrational sound practice shaped {s.site_name}.</p>
           </div>
-          <ol className="principles">{PRINCIPLES.map((p) => <li className="principle" key={p.title}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ol>
+          <div>
+            {NEHA_JOURNEY.map((para, i) => (
+              <p key={i} style={{ color: 'var(--ink-2)', fontSize: '1.05rem', marginBottom: '1.25rem' }}>{para}</p>
+            ))}
+            <div className="callout" style={{ marginTop: '1.8rem' }}>
+              <h3 style={{ margin: 0 }}>Her Approach</h3>
+              <ul className="principles" style={{ marginTop: '0.6rem' }}>
+                {NEHA_APPROACH.map((item) => (
+                  <li className="principle" key={item.title} style={{ paddingBlock: '1rem' }}>
+                    <h4 style={{ marginBottom: '0.25rem' }}>{item.title}</h4>
+                    <p>{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
-      <CtaBand />
+
+      <section className="section" aria-labelledby="qual-title">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Credentials &amp; Training</span>
+              <h2 id="qual-title">Qualifications &amp; Specialisations</h2>
+            </div>
+            <p>Rooted in dedicated study across classical yoga therapy, sound resonance, and life-stage wellness.</p>
+          </div>
+          <div className="qual-grid">
+            {NEHA_QUALIFICATIONS.map((q) => (
+              <div className="qual-card" key={q.title}>
+                <span>{q.tag}</span>
+                <h3>{q.title}</h3>
+                <p>{q.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-sand" aria-labelledby="values-title">
+        <div className="container split">
+          <div className="split-sticky">
+            <span className="eyebrow">Our Commitments</span>
+            <h2 id="values-title">What you can always expect here</h2>
+            <p className="lede">Four quiet promises we keep for every person who walks into a session.</p>
+          </div>
+          <ol className="principles">
+            {PRINCIPLES.map((p) => (
+              <li className="principle" key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <CtaBand whatsapp={s.whatsapp} phone={s.phone} />
     </>
   );
 }

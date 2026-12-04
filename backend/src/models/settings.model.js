@@ -2,24 +2,24 @@ const db = require('../db');
 
 /** Editable from Admin > Settings. Everything here is public, so never put a secret in this list. */
 const DEFAULTS = {
-  site_name: 'Yovana Yoga',
-  tagline: 'Small-batch yoga and breathwork in India',
+  site_name: 'Yovana Yog',
+  tagline: 'Yoga Therapy, Sound Healing & Mindful Living',
   city: 'New Delhi',
   region: 'Delhi',
   address: '',
   phone: '',
   whatsapp: '',
   email: '',
-  hours: 'Mon to Sat, 6:00 am to 8:30 pm',
+  hours: 'Mon to Sat, 6:30 am to 8:00 pm',
   instagram: '',
   youtube: '',
   facebook: '',
-  founder_name: 'Yovana',
-  founder_title: 'Founder and lead teacher',
-  founder_quote: 'Nobody needs to touch their toes. They need to feel what their body is saying.',
+  founder_name: 'Neha Sehgal',
+  founder_title: 'Yoga Therapist & Sound Healer',
+  founder_quote: 'True healing begins when we listen to the quiet wisdom of the body and the rhythm of our breath.',
   founder_bio:
-    'Yovana started teaching in a rented hall with six mats and a rule that still holds: nobody gets lost at the back of the room.\n\nThe classes here are built around breath first and poses second. You will be asked how you slept, where you feel tight, and what you want from your practice before you are asked to move.\n\nThe studio stays small on purpose, so corrections are specific, modifications are normal, and beginners are never made to feel behind.',
-  founder_photo: '/img/founder.svg',
+    'I am Neha Sehgal, a certified Yoga Therapist and Sound Healer, and the founder of Yovana Yog. My work sits at the intersection of therapeutic yoga, conscious breathwork, and vibrational sound healing.\n\nOver years of teaching women, children, expecting mothers, and working professionals, I realised that most people do not need another intense workout—they need a safe, unhurried space where their body is understood and their nervous system can finally exhale.\n\nEvery session at Yovana Yog is personal, intuitive, and grounded in traditional practice—adapted thoughtfully for real bodies, real life stages, and modern stress.',
+  founder_photo: '/img/neha-sehgal.jpg',
 };
 
 let cache = null;

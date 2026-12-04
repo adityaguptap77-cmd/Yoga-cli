@@ -20,7 +20,10 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   return (
     <>
       <div className="section-head">
-        <h2 id="reviews-title">What students say</h2>
+        <div>
+          <span className="eyebrow">Client Reflections</span>
+          <h2 id="reviews-title">Words from Our Community</h2>
+        </div>
         {reviews.length > 1 ? (
           <div className="reviews-controls">
             <button className="icon-btn prev" type="button" aria-label="Previous reviews" onClick={() => step(-1)}><Icon name="arrow" /></button>
