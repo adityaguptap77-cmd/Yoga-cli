@@ -8,7 +8,10 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'yoga-therapy',
     title: 'Yoga Therapy',
+    category: 'Yoga',
     icon: 'spine',
+    image: '/img/yoga-therapy.jpg',
+    imageAlt: 'Yoga bolsters and a mat in a quiet, sunlit studio',
     tint: 'sage',
     featured: true,
     duration: '60 min',
@@ -24,7 +27,10 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'yoga-for-women',
     title: 'Yoga for Women',
+    category: 'Yoga',
     icon: 'lotus',
+    image: '/img/breathwork-session.jpg',
+    imageAlt: 'A calm studio arranged for a gentle movement class',
     tint: 'sand',
     featured: true,
     duration: '60 min',
@@ -40,7 +46,10 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'prenatal-postnatal-yoga',
     title: 'Prenatal & Postnatal Yoga',
+    category: 'Yoga',
     icon: 'sun',
+    image: '/img/hero-sanctuary.jpg',
+    imageAlt: 'A peaceful yoga room with mats, bolsters and natural light',
     tint: 'cream',
     duration: '55 min',
     format: 'Studio & Live Online',
@@ -55,7 +64,10 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'kids-yoga',
     title: 'Kids Yoga',
+    category: 'Yoga',
     icon: 'spark',
+    image: '/img/hero-sanctuary.jpg',
+    imageAlt: 'A sunlit yoga room with mats, bolsters and open floor space',
     tint: 'sage',
     duration: '45 min',
     format: 'Studio & Online Batches',
@@ -70,7 +82,10 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'corporate-wellness',
     title: 'Corporate Wellness',
+    category: 'Yoga',
     icon: 'circle',
+    image: '/img/hero-sanctuary.jpg',
+    imageAlt: 'A calm studio arranged for a small group wellness session',
     tint: 'sand',
     duration: '45–60 min',
     format: 'On-site & Virtual Teams',
@@ -85,8 +100,11 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'meditation',
     title: 'Meditation',
+    category: 'Yoga',
     icon: 'moon',
-    tint: 'forest',
+    image: '/img/breathwork-session.jpg',
+    imageAlt: 'A quiet, plant-filled studio for meditation and rest',
+    tint: 'sage',
     duration: '45 min',
     format: 'Studio & Live Online',
     forWho: 'Overthinking minds, restless sleepers, and anyone seeking steady inner quiet',
@@ -100,7 +118,10 @@ export const YOGA_SERVICES: Service[] = [
   {
     slug: 'breathwork',
     title: 'Breathwork',
+    category: 'Yoga',
     icon: 'breath',
+    image: '/img/yoga-therapy.jpg',
+    imageAlt: 'A calm studio with cushions and a yoga mat',
     tint: 'cream',
     duration: '45 min',
     format: 'Studio & Live Online',
@@ -169,18 +190,30 @@ export const SOUND_HEALING_OFFERINGS: SoundOffering[] = [
   },
 ];
 
+export const SOUND_SERVICES: Service[] = SOUND_HEALING_OFFERINGS.map((s, index) => ({
+  slug: s.slug,
+  title: s.title,
+  category: 'Sound Healing',
+  icon: 'wave',
+  tint: (['sage', 'sand', 'cream', 'sage'] as const)[index],
+  image: [
+    '/img/sound-healing.jpg',
+    '/img/group-sound-bath.jpg',
+    '/img/sound-healing.jpg',
+    '/img/workshop-gathering.jpg',
+  ][index],
+  imageAlt: [
+    'Singing bowls arranged for an individual sound healing session',
+    'Participants resting during a group sound bath',
+    'Singing bowls in a quiet space for guided meditation',
+    'A small group gathered for a sound healing workshop',
+  ][index],
+  duration: s.duration,
+  format: s.format,
+  forWho: s.badge,
+  blurb: s.blurb,
+  points: s.points,
+}));
+
 /** Combined export for JSON-LD structured data and backwards compatibility. */
-export const SERVICES: Service[] = [
-  ...YOGA_SERVICES,
-  ...SOUND_HEALING_OFFERINGS.map((s) => ({
-    slug: s.slug,
-    title: s.title === 'Sound Healing Workshops & Events' ? s.title : s.title,
-    icon: 'wave',
-    tint: 'forest' as const,
-    duration: s.duration,
-    format: s.format,
-    forWho: s.badge,
-    blurb: s.blurb,
-    points: s.points,
-  })),
-];
+export const SERVICES: Service[] = [...YOGA_SERVICES, ...SOUND_SERVICES];

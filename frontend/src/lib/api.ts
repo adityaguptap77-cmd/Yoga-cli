@@ -1,7 +1,7 @@
 /** Server-side data fetching. Runs only in Server Components, route handlers and metadata functions. */
 import { cache } from 'react';
 import { BACKEND_URL } from './config';
-import type { FormOptions, Post, PostSummary, Review, Settings, Faq } from './types';
+import type { FormOptions, GalleryItem, Post, PostSummary, Review, Settings, Faq } from './types';
 
 async function get<T>(path: string): Promise<T | null> {
   const res = await fetch(`${BACKEND_URL}/api${path}`, { cache: 'no-store' });
@@ -21,7 +21,7 @@ export const getSettings = cache(async (): Promise<Settings> => (await need<{ se
 
 export const getFormOptions = cache(() => need<FormOptions>('/form-options'));
 
-export const getHome = cache(() => need<{ posts: PostSummary[]; reviews: Review[] }>('/home'));
+export const getHome = cache(() => need<{ posts: PostSummary[]; reviews: Review[]; gallery: GalleryItem[] }>('/home'));
 
 export interface BlogListResult {
   posts: PostSummary[];

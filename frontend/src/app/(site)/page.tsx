@@ -1,20 +1,19 @@
 import Link from 'next/link';
 import ServiceCard from '@/components/cards/ServiceCard';
 import PostCard from '@/components/cards/PostCard';
-import SoundHealingSection from '@/components/home/SoundHealingSection';
 import GallerySection from '@/components/home/GallerySection';
 import ReviewsCarousel from '@/components/home/ReviewsCarousel';
 import FaqSection from '@/components/home/FaqSection';
-import QuickEnquiryForm from '@/components/forms/QuickEnquiryForm';
 import CtaBand from '@/components/ui/CtaBand';
 import Icon from '@/components/ui/Icon';
 import JsonLd from '@/components/seo/JsonLd';
-import { getFormOptions, getHome, getSettings } from '@/lib/api';
+import { getHome, getSettings } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { businessLd, faqLd } from '@/lib/jsonld';
-import { HOME_FAQS, JOURNEY, PRINCIPLES } from '@/content/home';
-import { YOGA_SERVICES } from '@/content/services';
+import { HOME_FAQS } from '@/content/home';
+import { SOUND_SERVICES, YOGA_SERVICES } from '@/content/services';
+import { getFounderPhoto } from '@/lib/founder-photo';
 
 export async function generateMetadata() {
   const s = await getSettings();
@@ -27,8 +26,10 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [s, options, { posts, reviews }] = await Promise.all([getSettings(), getFormOptions(), getHome()]);
+  const [s, { posts, reviews, gallery }] = await Promise.all([getSettings(), getHome()]);
   const wa = buildWhatsAppHref(s.whatsapp, s.phone);
+  const founderPhoto = getFounderPhoto(s.founder_photo, s.founder_name, s.founder_title, s.site_name);
+  const homeServices = [...YOGA_SERVICES.filter((svc) => svc.featured), ...SOUND_SERVICES.slice(0, 2)];
 
   return (
     <>
@@ -87,8 +88,8 @@ export default async function HomePage() {
             <div className="about-portrait-frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={s.founder_photo || '/img/neha-sehgal.jpg'}
-                alt={`${s.founder_name}, ${s.founder_title} at ${s.site_name}`}
+                src={founderPhoto.src}
+                alt={founderPhoto.alt}
                 width={800}
                 height={1000}
               />
@@ -121,18 +122,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Separated Yoga Services (7 dedicated practices) */}
+      {/* 3. A concise preview of both kinds of sessions */}
       <section className="section" id="yoga-services" aria-labelledby="classes-title">
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Mindful Movement &amp; Therapy</span>
-              <h2 id="classes-title">Yoga Offerings Tailored to Every Stage of Life</h2>
+              <span className="eyebrow">Move, Breathe &amp; Restore</span>
+              <h2 id="classes-title">Find a practice that meets you where you are</h2>
             </div>
-            <p>Seven distinct pathways—each adapted gently for real bodies, specific health goals, and calm nervous-system restoration.</p>
+            <p>From therapeutic yoga to Himalayan sound, each session is shaped around your needs and pace.</p>
           </div>
           <div className="services-grid">
-            {YOGA_SERVICES.map((svc, i) => (
+            {homeServices.map((svc, i) => (
               <ServiceCard
                 key={svc.slug}
                 s={svc}
@@ -143,7 +144,7 @@ export default async function HomePage() {
             ))}
           </div>
           <div style={{ marginTop: '2.2rem', display: 'flex', flexWrap: 'wrap', gap: '0.9rem', alignItems: 'center' }}>
-            <Link className="btn btn-ghost" href="/services">View Full Session Details</Link>
+            <Link className="btn btn-ghost" href="/services">Explore all yoga &amp; sound sessions</Link>
             <Link className="text-link" href="/contact?class=Not%20sure%20yet%2C%20help%20me%20choose">
               Not sure which suits you? Ask Neha <Icon name="arrow" size={17} />
             </Link>
@@ -151,59 +152,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Dedicated Sound Healing Section */}
-      <SoundHealingSection whatsapp={s.whatsapp} phone={s.phone} />
+      {/* 4. Gallery: Sessions, Workshops & Sound Healing Experiences */}
+      <GallerySection items={gallery} />
 
-      {/* 5. Philosophy / Approach */}
-      <section className="section" aria-labelledby="approach-title">
-        <div className="container split">
-          <div className="split-sticky">
-            <span className="eyebrow">Our Philosophy</span>
-            <h2 id="approach-title">Quiet, intentional care in every session</h2>
-            <p className="lede">
-              Most people abandon wellness routines because they feel unseen or pushed too fast. {s.site_name} is built around presence, patience, and deep respect for your body&apos;s signals.
-            </p>
-            <div style={{ marginTop: '1.2rem' }}>
-              <Link className="text-link" href="/about">Explore Neha&apos;s approach <Icon name="arrow" size={17} /></Link>
-            </div>
-          </div>
-          <ol className="principles">
-            {PRINCIPLES.map((p) => (
-              <li className="principle" key={p.title}>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 6. Gallery: Sessions, Workshops & Sound Healing Experiences */}
-      <GallerySection />
-
-      {/* 7. How Your Practice Begins */}
-      <section className="section journey is-in" aria-labelledby="journey-title">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">How It Works</span>
-              <h2 id="journey-title">From your first message to the mat</h2>
-            </div>
-            <p>Every enquiry is read personally—no automated funnels, no pressure.</p>
-          </div>
-          <ol className="journey-list">
-            {JOURNEY.map((j, i) => (
-              <li key={j.title} className="journey-step">
-                <span className="journey-num" aria-hidden="true">{i + 1}</span>
-                <h3>{j.title}</h3>
-                <p>{j.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 8. Client Testimonials */}
+      {/* 5. Client Testimonials */}
       <section className="section section-sand" aria-labelledby="reviews-title">
         <div className="container">
           {reviews.length ? (
@@ -231,7 +183,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. Journal */}
+      {/* 6. Journal */}
       {posts.length ? (
         <section className="section" aria-labelledby="journal-title">
           <div className="container">
@@ -247,58 +199,15 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* 10. Grouped FAQs */}
+      {/* 7. Grouped FAQs */}
       <FaqSection faqs={HOME_FAQS} />
 
-      {/* 11. Simple Enquiry Form & WhatsApp Contact Section */}
-      <section className="section section-sand" id="quick-enquiry" aria-labelledby="enquiry-title">
-        <div className="container contact-grid">
-          <div>
-            <span className="eyebrow">Book or Enquire</span>
-            <h2 id="enquiry-title">Begin a conversation with {s.founder_name.split(' ')[0]}</h2>
-            <p className="lede">
-              Have a question about Yoga Therapy, Sound Healing, prenatal support, or private timings? Send a quick enquiry or reach out directly on WhatsApp.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', marginTop: '1.4rem' }}>
-              {wa.external ? (
-                <a className="btn btn-primary" href={wa.href} target="_blank" rel="noopener noreferrer">
-                  <Icon name="whatsapp" size={18} /> Message on WhatsApp
-                </a>
-              ) : null}
-              <Link className="btn btn-ghost" href="/contact">Open Full Booking Page</Link>
-            </div>
-
-            <ul className="info-list">
-              <li>
-                <span className="badge"><Icon name="pin" size={19} /></span>
-                <div><strong>Sanctuary &amp; Online</strong><span>{s.address ? `${s.address}, ` : ''}{s.city}, India · Live online sessions</span></div>
-              </li>
-              <li>
-                <span className="badge"><Icon name="clock" size={19} /></span>
-                <div><strong>Session Hours</strong><span>{s.hours}</span></div>
-              </li>
-              {s.phone ? (
-                <li>
-                  <span className="badge"><Icon name="phone" size={19} /></span>
-                  <div><strong>Call / WhatsApp</strong><a href={`tel:${s.phone.replace(/[^\d+]/g, '')}`}>{s.phone}</a></div>
-                </li>
-              ) : null}
-              {s.email ? (
-                <li>
-                  <span className="badge"><Icon name="mail" size={19} /></span>
-                  <div><strong>Email</strong><a href={`mailto:${s.email}`}>{s.email}</a></div>
-                </li>
-              ) : null}
-            </ul>
-          </div>
-
-          <div>
-            <QuickEnquiryForm options={options} siteName={s.site_name} />
-          </div>
-        </div>
-      </section>
-
-      <CtaBand whatsapp={s.whatsapp} phone={s.phone} />
+      <CtaBand
+        title="Have questions before booking?"
+        text="Share what you are looking for and find a session that feels right for you."
+        whatsapp={s.whatsapp}
+        phone={s.phone}
+      />
     </>
   );
 }

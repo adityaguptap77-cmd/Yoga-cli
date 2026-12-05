@@ -1,11 +1,12 @@
 const config = require('./config');
 const { createApp } = require('./app');
-const { seedBlogs, seedReviews } = require('./services/seed.service');
+const { seedBlogs, seedReviews, seedGallery } = require('./services/seed.service');
 const settingsModel = require('./models/settings.model');
 const mailer = require('./services/mailer');
 
 const seeded = seedBlogs();
 const seededReviews = seedReviews();
+const seededGallery = seedGallery();
 const app = createApp();
 
 const server = app.listen(config.port, () => {
@@ -19,6 +20,7 @@ const server = app.listen(config.port, () => {
   console.log(`  Website address (for email links and CORS): ${config.siteUrl}`);
   if (seeded) console.log(`  Seeded ${seeded} starter blog posts.`);
   if (seededReviews) console.log(`  Seeded ${seededReviews} starter reviews.`);
+  if (seededGallery) console.log(`  Seeded ${seededGallery} starter gallery items.`);
   console.log('');
 });
 

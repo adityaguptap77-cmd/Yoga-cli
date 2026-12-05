@@ -6,6 +6,7 @@ const auth = require('../controllers/admin/auth.controller');
 const dashboard = require('../controllers/admin/dashboard.controller');
 const leads = require('../controllers/admin/leads.controller');
 const blogs = require('../controllers/admin/blogs.controller');
+const gallery = require('../controllers/admin/gallery.controller');
 const reviews = require('../controllers/admin/reviews.controller');
 const settings = require('../controllers/admin/settings.controller');
 
@@ -39,6 +40,13 @@ router.post('/blogs', uploadSingle('cover'), blogs.create);
 router.put('/blogs/:id', uploadSingle('cover'), blogs.update);
 router.post('/blogs/:id/toggle', blogs.toggle);
 router.delete('/blogs/:id', blogs.remove);
+
+router.get('/gallery', gallery.list);
+router.get('/gallery/:id', gallery.get);
+router.post('/gallery', uploadSingle('image'), gallery.create);
+router.put('/gallery/:id', uploadSingle('image'), gallery.update);
+router.post('/gallery/:id/toggle', gallery.toggle);
+router.delete('/gallery/:id', gallery.remove);
 
 router.get('/reviews', reviews.list);
 router.post('/reviews', reviews.create);

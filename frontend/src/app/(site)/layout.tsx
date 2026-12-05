@@ -4,6 +4,7 @@ import '@/styles/site.css';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp';
+import ScrollToTop from '@/components/layout/ScrollToTop';
 import { getSettings } from '@/lib/api';
 import { SITE_URL } from '@/lib/config';
 
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const settings = await getSettings();
   return (
-    <html lang="en-IN" className="js">
+    <html lang="en-IN">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -34,6 +35,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body>
+        <ScrollToTop />
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader siteName={settings.site_name} whatsapp={settings.whatsapp} phone={settings.phone} />
         <main id="main">{children}</main>

@@ -1,14 +1,16 @@
 /**
- * Inserts the starter blog posts when the blog is empty.
+ * Seeds starter blogs, reviews, and gallery items when their records have not been set up.
  * Runs automatically on server start, or manually with `npm run seed`.
  */
 const blogModel = require('../models/blog.model');
 const reviewModel = require('../models/review.model');
+const galleryModel = require('../models/gallery.model');
 const db = require('../db');
 const { renderMarkdown } = require('./markdown');
 const { readingMinutes } = require('../utils/helpers');
 const { POSTS } = require('../seeds/blog-posts');
 const { REVIEWS } = require('../seeds/reviews');
+const { GALLERY_ITEMS } = require('../seeds/gallery-items');
 
 function seedBlogs() {
   if (blogModel.countAll() > 0) return 0;
@@ -46,11 +48,29 @@ function seedReviews() {
   return REVIEWS.length;
 }
 
+function seedGallery() {
+  const alreadySeeded = db.prepare('SELECT 1 FROM app_migrations WHERE key = ?').get('seed_gallery_v1');
+  if (alreadySeeded) return 0;
+  return db.transaction(() => {
+    let seeded = 0;
+    if (galleryModel.countAll() === 0) {
+      GALLERY_ITEMS.forEach((item, index) => {
+        galleryModel.create({ ...item, status: 'published', sort_order: index });
+      });
+      seeded = GALLERY_ITEMS.length;
+    }
+    db.prepare('INSERT INTO app_migrations (key) VALUES (?)').run('seed_gallery_v1');
+    return seeded;
+  })();
+}
+
 if (require.main === module) {
   const n = seedBlogs();
   const rn = seedReviews();
+  const gn = seedGallery();
   console.log(n ? `Seeded ${n} blog posts.` : 'Blogs already exist, nothing seeded.');
   console.log(rn ? `Seeded ${rn} reviews.` : 'Reviews already exist, nothing seeded.');
+  console.log(gn ? `Seeded ${gn} gallery items.` : 'Gallery already seeded, nothing seeded.');
 }
 
-module.exports = { seedBlogs, seedReviews };
+module.exports = { seedBlogs, seedReviews, seedGallery };

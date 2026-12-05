@@ -46,6 +46,21 @@ CREATE TABLE IF NOT EXISTS blogs (
 );
 CREATE INDEX IF NOT EXISTS idx_blogs_status ON blogs(status, published_at);
 
+CREATE TABLE IF NOT EXISTS gallery (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  caption TEXT NOT NULL DEFAULT '',
+  category TEXT NOT NULL DEFAULT 'Sanctuary',
+  image TEXT NOT NULL DEFAULT '',
+  alt TEXT NOT NULL DEFAULT '',
+  wide INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_gallery_public ON gallery(status, sort_order, id);
+
 CREATE TABLE IF NOT EXISTS reviews (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -67,6 +82,11 @@ CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,
   csrf TEXT NOT NULL,
   expires_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS app_migrations (
+  key TEXT PRIMARY KEY,
+  applied_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 `;
 

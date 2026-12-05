@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { GALLERY_ITEMS } from '@/content/home';
+import type { GalleryItem } from '@/lib/types';
 
 const CATEGORIES = ['All', 'Sound Healing', 'Yoga Therapy', 'Workshops', 'Sanctuary'] as const;
 
-export default function GallerySection() {
+export default function GallerySection({ items }: { items: GalleryItem[] }) {
   const [active, setActive] = useState<(typeof CATEGORIES)[number]>('All');
-  const visible = active === 'All' ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.category === active);
+  const visible = active === 'All' ? items : items.filter((g) => g.category === active);
 
   return (
     <section className="section section-sand" id="gallery" aria-labelledby="gallery-title">
@@ -35,7 +35,7 @@ export default function GallerySection() {
           ))}
         </div>
 
-        <div className="gallery-grid">
+        {visible.length ? <div className="gallery-grid">
           {visible.map((item) => (
             <figure key={item.id} className={`gallery-item ${active === 'All' && item.wide ? 'is-wide' : ''}`}>
               <div className="gallery-media">
@@ -49,7 +49,7 @@ export default function GallerySection() {
               </figcaption>
             </figure>
           ))}
-        </div>
+        </div> : <p className="empty-panel">Gallery photos will be added soon.</p>}
       </div>
     </section>
   );

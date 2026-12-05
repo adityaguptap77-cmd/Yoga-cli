@@ -11,6 +11,7 @@ router.get('/health', site.health);
 router.get('/settings', site.settings);
 router.get('/form-options', site.formOptions);
 router.get('/home', site.home);
+router.get('/gallery', site.gallery);
 router.get('/sitemap-data', site.sitemapData);
 
 router.get('/blogs', blogs.list);

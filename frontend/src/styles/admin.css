@@ -78,7 +78,7 @@ a.stat:hover { border-color: var(--river); }
 .field { display: grid; gap: 0.3rem; margin-bottom: 1rem; }
 .field label, .field .label { font-weight: 700; font-size: 0.92rem; }
 .field .hint { font-size: 0.85rem; color: var(--ink-2); font-weight: 400; }
-input[type='text'], input[type='email'], input[type='password'], input[type='url'], input[type='tel'], input[type='search'], select, textarea {
+input[type='text'], input[type='email'], input[type='password'], input[type='url'], input[type='tel'], input[type='search'], input[type='number'], select, textarea {
   width: 100%; font: 500 0.97rem/1.4 var(--font); color: var(--ink); background: #fff; border: 1.5px solid #bccabb; border-radius: 10px; padding: 0.6rem 0.8rem; min-height: 42px; caret-color: var(--river);
 }
 textarea { min-height: 110px; resize: vertical; }
@@ -151,6 +151,9 @@ details.lead > summary::-webkit-details-marker { display: none; }
 .serp .d { color: #4d5156; font-size: 0.87rem; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 .cover-preview { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: #e5ece3; display: grid; place-items: center; color: var(--ink-2); font-size: 0.9rem; margin-bottom: 0.7rem; }
 .cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-admin-photo { min-width: 260px; }
+.gallery-admin-photo img { float: left; width: 100px; height: 72px; object-fit: cover; border-radius: 8px; margin-right: 0.75rem; }
+.gallery-admin-photo .muted { display: block; max-width: 36ch; }
 .md-help { font-size: 0.85rem; color: var(--ink-2); }
 .md-help code { background: #eef2ec; padding: 0.05rem 0.35rem; border-radius: 4px; }
 .sticky-actions { position: sticky; bottom: 0; background: linear-gradient(to top, var(--bg) 70%, rgba(238, 242, 236, 0)); padding: 1rem 0 0.4rem; margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap; z-index: 5; }

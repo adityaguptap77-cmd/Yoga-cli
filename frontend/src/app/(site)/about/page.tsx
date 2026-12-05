@@ -6,6 +6,7 @@ import { getSettings } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { NEHA_APPROACH, NEHA_JOURNEY, NEHA_QUALIFICATIONS, PRINCIPLES } from '@/content/home';
+import { getFounderPhoto } from '@/lib/founder-photo';
 
 export async function generateMetadata() {
   const s = await getSettings();
@@ -19,6 +20,7 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const s = await getSettings();
   const wa = buildWhatsAppHref(s.whatsapp, s.phone, `Namaste ${s.founder_name.split(' ')[0]}, I would love to connect about a session at ${s.site_name}.`);
+  const founderPhoto = getFounderPhoto(s.founder_photo, s.founder_name, s.founder_title, s.site_name);
 
   return (
     <>
@@ -33,8 +35,8 @@ export default async function AboutPage() {
             <div className="frame">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={s.founder_photo || '/img/neha-sehgal.jpg'}
-                alt={`${s.founder_name}, ${s.founder_title} at ${s.site_name}`}
+                src={founderPhoto.src}
+                alt={founderPhoto.alt}
                 width={800}
                 height={1000}
               />

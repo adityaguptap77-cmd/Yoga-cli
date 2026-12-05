@@ -7,8 +7,7 @@ import Icon from '../ui/Icon';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
 const NAV = [
-  { href: '/services', label: 'Yoga' },
-  { href: '/services#sound-healing', label: 'Sound Healing' },
+  { href: '/services', label: 'Yoga & Sound' },
   { href: '/about', label: 'About' },
   { href: '/#gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Reviews' },
@@ -36,9 +35,20 @@ export default function SiteHeader({ siteName, whatsapp, phone }: { siteName: st
   const wa = buildWhatsAppHref(whatsapp, phone);
 
   const isActive = (href: string) => {
-    if (href.includes('#')) return false;
-    return pathname === href || pathname.startsWith(href + '/');
+    if (href.startsWith('/#')) return false;
+    const path = href.split('#')[0];
+    return pathname === path || pathname.startsWith(path + '/');
   };
+
+  const ariaCurrent = (href: string) => {
+    if (!isActive(href)) return undefined;
+    return 'page';
+  };
+
+  useEffect(() => {
+    document.documentElement.classList.add('js');
+    return () => document.documentElement.classList.remove('js');
+  }, []);
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
@@ -78,7 +88,7 @@ export default function SiteHeader({ siteName, whatsapp, phone }: { siteName: st
         <ul className="nav-links">
           {NAV.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={isActive(l.href) ? 'is-active' : ''} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</Link>
+              <Link href={l.href} className={isActive(l.href) ? 'is-active' : ''} aria-current={ariaCurrent(l.href)}>{l.label}</Link>
             </li>
           ))}
         </ul>
@@ -102,7 +112,7 @@ export default function SiteHeader({ siteName, whatsapp, phone }: { siteName: st
         <ul>
           <li><Link href="/" className={pathname === '/' ? 'is-active' : ''} onClick={() => setOpen(false)}>Home</Link></li>
           {NAV.map((l) => (
-            <li key={l.href}><Link href={l.href} className={isActive(l.href) ? 'is-active' : ''} onClick={() => setOpen(false)}>{l.label}</Link></li>
+            <li key={l.href}><Link href={l.href} className={isActive(l.href) ? 'is-active' : ''} aria-current={ariaCurrent(l.href)} onClick={() => setOpen(false)}>{l.label}</Link></li>
           ))}
         </ul>
         <div className="mobile-cta-row">

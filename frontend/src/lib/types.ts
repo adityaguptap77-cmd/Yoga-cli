@@ -85,6 +85,7 @@ export interface FormOptions { interests: string[]; levels: string[]; modes: str
 export interface Service {
   slug: string;
   title: string;
+  category?: 'Yoga' | 'Sound Healing';
   icon: string;
   tint: 'cream' | 'sage' | 'sand' | 'forest';
   featured?: boolean;
@@ -94,6 +95,7 @@ export interface Service {
   blurb: string;
   points: string[];
   image?: string;
+  imageAlt?: string;
 }
 
 export interface SoundOffering {
@@ -107,25 +109,23 @@ export interface SoundOffering {
 }
 
 export interface GalleryItem {
-  id: string;
+  id: number;
   category: 'Yoga Therapy' | 'Sound Healing' | 'Workshops' | 'Sanctuary';
   title: string;
   caption: string;
   image: string;
   alt: string;
-  wide?: boolean;
+  wide: boolean;
+  status?: 'draft' | 'published';
+  sort_order?: number;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface Qualification {
   tag: string;
   title: string;
   detail: string;
-}
-
-export interface Comparison {
-  columns: string[];
-  rows: { label: string; us: string; chain: string; free: string }[];
-  honest: string;
 }
 
 export interface LegalSection { h: string; p?: string[]; ul?: string[] }

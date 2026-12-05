@@ -9,6 +9,7 @@ const ITEMS = [
   { key: 'dashboard', href: '/admin', label: 'Dashboard' },
   { key: 'leads', href: '/admin/leads', label: 'Leads' },
   { key: 'blogs', href: '/admin/blogs', label: 'Blog posts' },
+  { key: 'gallery', href: '/admin/gallery', label: 'Gallery' },
   { key: 'reviews', href: '/admin/reviews', label: 'Reviews' },
   { key: 'settings', href: '/admin/settings', label: 'Settings' },
 ] as const;

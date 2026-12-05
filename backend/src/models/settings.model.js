@@ -19,7 +19,7 @@ const DEFAULTS = {
   founder_quote: 'True healing begins when we listen to the quiet wisdom of the body and the rhythm of our breath.',
   founder_bio:
     'I am Neha Sehgal, a certified Yoga Therapist and Sound Healer, and the founder of Yovana Yog. My work sits at the intersection of therapeutic yoga, conscious breathwork, and vibrational sound healing.\n\nOver years of teaching women, children, expecting mothers, and working professionals, I realised that most people do not need another intense workout—they need a safe, unhurried space where their body is understood and their nervous system can finally exhale.\n\nEvery session at Yovana Yog is personal, intuitive, and grounded in traditional practice—adapted thoughtfully for real bodies, real life stages, and modern stress.',
-  founder_photo: '/img/neha-sehgal.jpg',
+  founder_photo: '/img/founder.svg',
 };
 
 let cache = null;

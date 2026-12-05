@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const fixed: [string, number, MetadataRoute.Sitemap[number]['changeFrequency']][] = [
-    ['/', 1, 'weekly'], ['/services', 0.9, 'monthly'], ['/why-yovana', 0.8, 'monthly'], ['/about', 0.8, 'monthly'],
+    ['/', 1, 'weekly'], ['/services', 0.9, 'monthly'], ['/about', 0.8, 'monthly'],
     ['/blog', 0.8, 'daily'], ['/reviews', 0.6, 'weekly'], ['/contact', 0.9, 'monthly'],
   ];
   let posts: Awaited<ReturnType<typeof getSitemapPosts>> = [];

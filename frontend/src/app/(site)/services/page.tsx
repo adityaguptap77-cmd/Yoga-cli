@@ -2,12 +2,11 @@ import Link from 'next/link';
 import PageHero from '@/components/ui/PageHero';
 import CtaBand from '@/components/ui/CtaBand';
 import ServiceCard from '@/components/cards/ServiceCard';
-import SoundHealingSection from '@/components/home/SoundHealingSection';
 import JsonLd from '@/components/seo/JsonLd';
 import { getSettings } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 import { servicesLd } from '@/lib/jsonld';
-import { SERVICES, YOGA_SERVICES } from '@/content/services';
+import { SERVICES, SOUND_SERVICES, YOGA_SERVICES } from '@/content/services';
 
 export async function generateMetadata() {
   const s = await getSettings();
@@ -25,25 +24,24 @@ export default async function ServicesPage() {
     <>
       <JsonLd data={servicesLd(s, SERVICES)} />
       <PageHero
-        title="Sessions shaped around your body & stillness"
-        lede="Explore seven specialised yoga practices and four vibrational sound healing experiences—taught in intimate studio batches, private 1:1 sessions, and live online."
+        title="A gentler way to move, breathe & rest"
+        lede="Explore yoga therapy and Himalayan sound healing, thoughtfully adapted to your body, your season of life, and the kind of rest you need."
       />
 
       <section className="section-tight" id="yoga-services" aria-labelledby="yoga-list-title">
         <div className="container">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Yoga Offerings</span>
-              <h2 id="yoga-list-title">Therapeutic &amp; Mindful Yoga</h2>
+              <span className="eyebrow">Move &amp; Breathe</span>
+              <h2 id="yoga-list-title">Yoga for every season of life</h2>
             </div>
-            <p>Each service is distinct—crafted for your life stage, posture, breath capacity, and pace.</p>
+            <p>Choose a practice, then open a card to see what the session includes and who it may suit.</p>
           </div>
           <div className="services-grid">
             {YOGA_SERVICES.map((svc, i) => (
               <ServiceCard
                 key={svc.slug}
                 s={svc}
-                detailed
                 index={i}
                 whatsapp={s.whatsapp}
                 phone={s.phone}
@@ -53,7 +51,28 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <SoundHealingSection whatsapp={s.whatsapp} phone={s.phone} />
+      <section className="section section-sage" id="sound-healing" aria-labelledby="sound-list-title">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Listen &amp; Restore</span>
+              <h2 id="sound-list-title">Himalayan sound healing</h2>
+            </div>
+            <p>Singing bowls, guided breath, and quiet spaces for personal restoration or shared stillness.</p>
+          </div>
+          <div className="services-grid">
+            {SOUND_SERVICES.map((svc, i) => (
+              <ServiceCard
+                key={svc.slug}
+                s={svc}
+                index={i}
+                whatsapp={s.whatsapp}
+                phone={s.phone}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section-tight">
         <div className="container container-narrow">

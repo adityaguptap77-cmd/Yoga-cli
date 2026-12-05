@@ -9,7 +9,7 @@ import { buildWhatsAppHref } from '@/lib/whatsapp';
 export async function generateMetadata() {
   const s = await getSettings();
   return buildMetadata({
-    title: `Book a Session or Enquire | ${s.site_name}`,
+    title: 'Book a Session or Enquire',
     description: `Book Yoga Therapy, Sound Healing, Women’s Yoga, Prenatal Yoga, or Corporate Wellness with ${s.founder_name} in ${s.city} and online.`,
     path: '/contact',
   });

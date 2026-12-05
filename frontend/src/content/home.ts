@@ -1,4 +1,4 @@
-import type { Faq, GalleryItem, Qualification } from '@/lib/types';
+import type { Faq, Qualification } from '@/lib/types';
 
 interface Titled { title: string; text: string }
 
@@ -44,7 +44,6 @@ export const HOME_FAQS: Faq[] = [
     a: 'Yes. Yoga Therapy, Yoga for Women, Prenatal & Postnatal Yoga, Kids Yoga, Breathwork, Meditation, and Meditation with Sound are available both in-studio and live online. Full acoustic Sound Baths are best experienced in person.',
   },
 ];
-
 export const PRINCIPLES: Titled[] = [
   {
     title: 'Breath and nervous system first',
@@ -107,58 +106,5 @@ export const NEHA_QUALIFICATIONS: Qualification[] = [
     tag: 'Women & Families',
     title: 'Prenatal, Postnatal & Kids Yoga',
     detail: 'Dedicated certifications in trimester-safe pregnancy yoga, postpartum care, women’s wellness, and children’s mindfulness.',
-  },
-];
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'sanctuary-1',
-    category: 'Sanctuary',
-    title: 'Morning light in the Yovana Yog sanctuary',
-    caption: 'Warm natural wood, cotton mats, and handcrafted bronze bowls awaiting the morning practice.',
-    image: '/img/hero-sanctuary.jpg',
-    alt: 'Sunlit yoga and sound healing room with natural cotton mat and bronze singing bowls',
-    wide: true,
-  },
-  {
-    id: 'sound-1',
-    category: 'Sound Healing',
-    title: 'Handcrafted Himalayan singing bowls',
-    caption: 'Layered harmonic frequencies used in 1:1 sessions and guided meditations.',
-    image: '/img/sound-healing.jpg',
-    alt: 'Close-up of hammered bronze Himalayan singing bowls on linen cloth',
-  },
-  {
-    id: 'therapy-1',
-    category: 'Yoga Therapy',
-    title: 'One-on-one therapeutic guidance',
-    caption: 'Unhurried postural care with bolsters and props adapted to your body.',
-    image: '/img/yoga-therapy.jpg',
-    alt: 'Guided one-on-one restorative yoga therapy session in warm sunlit studio',
-  },
-  {
-    id: 'breath-1',
-    category: 'Yoga Therapy',
-    title: 'Quiet pranayama & seated stillness',
-    caption: 'Grounding breathwork to calm the nervous system before moving into the day.',
-    image: '/img/breathwork-session.jpg',
-    alt: 'Woman practising peaceful seated pranayama and meditation in soft morning light',
-  },
-  {
-    id: 'sound-bath-1',
-    category: 'Sound Healing',
-    title: 'Evening Group Sound Bath',
-    caption: 'Supported Savasana under warm blankets as resonant sound fills the space.',
-    image: '/img/group-sound-bath.jpg',
-    alt: 'Small group resting comfortably during an evening sound bath session',
-  },
-  {
-    id: 'workshop-1',
-    category: 'Workshops',
-    title: 'Weekend Sound & Mindfulness Circle',
-    caption: 'Intimate workshops bringing community together for reflection, breath, and sound.',
-    image: '/img/workshop-gathering.jpg',
-    alt: 'Small workshop circle seated around singing bowls in a sunlit Indian studio',
-    wide: true,
   },
 ];

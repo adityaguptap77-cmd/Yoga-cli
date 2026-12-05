@@ -13,9 +13,9 @@ yovana-yoga/
 │       ├── controllers/      request handlers (public + admin/)
 │       ├── db/               SQLite connection and schema
 │       ├── middleware/       auth + CSRF, rate limits, uploads, errors
-│       ├── models/           database queries (leads, blogs, reviews, settings, sessions)
+│       ├── models/           database queries (leads, blogs, gallery, reviews, settings, sessions)
 │       ├── routes/           public.routes.js, admin.routes.js
-│       ├── seeds/            starter blog posts
+│       ├── seeds/            starter blog posts and gallery entries
 │       ├── services/         mailer (SMTP), markdown, seeding
 │       ├── templates/emails/ confirmation + notification emails
 │       ├── utils/
@@ -30,7 +30,7 @@ yovana-yoga/
 │       │   ├── sitemap.ts    dynamic sitemap (reads published posts)
 │       │   └── robots.ts
 │       ├── components/       ui/ cards/ layout/ home/ forms/ admin/ seo/
-│       ├── content/          services, FAQs, comparison, legal copy
+│       ├── content/          services, FAQs, legal copy
 │       ├── lib/              api (server fetchers), admin-api, seo, jsonld, types
 │       └── styles/           site.css, admin.css
 └── package.json              scripts to run both apps together
@@ -40,22 +40,42 @@ yovana-yoga/
 
 The browser only ever talks to the frontend. Next.js proxies `/api/*` and `/uploads/*` to the backend (`BACKEND_URL`), so there are no CORS or cookie problems, and the admin session cookie stays on one origin. Server-rendered pages fetch their data from the backend directly, which keeps every page crawlable.
 
-## Run it locally
+## Run it locally in VS Code (Windows)
 
-Requires Node 20 or newer.
+Requires Node.js 20 or newer and npm.
 
-```bash
-npm run install:all
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env.local
-npm run dev            # backend on :4000, frontend on :3000
-```
+1. In VS Code, choose **File → Open Folder...** and open the `Yoga-cli` folder.
+2. Open **Terminal → New Terminal**. From the project root, install the app dependencies:
 
-Or run them separately in two terminals: `npm run dev:backend` and `npm run dev:frontend`.
+   ```powershell
+   npm run install:all
+   ```
 
-Open http://localhost:3000. The admin is at http://localhost:3000/admin.
-In development, if `ADMIN_PASSWORD` is empty the sign-in password is `ChangeMe123!`. Set a real one before deploying.
-Three starter blog posts are created automatically the first time the backend starts on an empty database.
+3. Create local environment files from the examples if they do not already exist:
+
+   ```powershell
+   if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+   if (-not (Test-Path frontend\.env.local)) { Copy-Item frontend\.env.example frontend\.env.local }
+   ```
+
+   Keep your real `.env` files local; do not commit them.
+4. Open a second VS Code terminal. In the first terminal run:
+
+   ```powershell
+   npm run dev:backend
+   ```
+
+   In the second terminal run:
+
+   ```powershell
+   npm run dev:frontend
+   ```
+
+5. Open <http://localhost:3000>. The admin panel is at <http://localhost:3000/admin>. Stop each server with **Ctrl+C** in its terminal.
+
+For a single terminal, `npm run dev` starts both apps; first run `npm install` at the project root to install the `concurrently` dependency.
+
+In development, if `ADMIN_PASSWORD` is blank the backend uses `ChangeMe123!`; change it before exposing the app or deploying. Starter blog posts and gallery entries are seeded once when the backend starts with an empty database.
 
 ## Settings
 
@@ -81,25 +101,27 @@ Three starter blog posts are created automatically the first time the backend st
 ## Production
 
 ```bash
+npm install            # root-level concurrently command
 npm run install:all
 npm run build          # builds the frontend
 npm start              # runs both; or start:backend and start:frontend on separate hosts
 ```
 
-Run the backend somewhere with a persistent disk (the database and uploaded images are files). The frontend can run on any Node host. Point `BACKEND_URL` at the API and set `NEXT_PUBLIC_SITE_URL` to your real domain **before building**.
+Run the backend somewhere with persistent storage for both the SQLite database and uploaded images. The frontend can run on any Node host. Point `BACKEND_URL` at the API and set `NEXT_PUBLIC_SITE_URL` to your real domain **before building**. Include both the database file and uploads directory in backups.
 
 ## What is dynamic
 
 - **Blog:** posts live in the database (title, slug, Markdown body, cover image, meta title, meta description, keywords, FAQs). Markdown is converted to sanitised HTML on the backend. FAQs and article details become JSON-LD structured data.
+- **Gallery:** Admin > Gallery lets you upload, edit, order, publish, and remove photos. Titles, captions, categories, alt text, visibility, and image paths are stored in SQLite; uploaded image files live under `backend/uploads` (or `UPLOAD_DIR`).
 - **Sitemap:** `/sitemap.xml` is rebuilt on every request, so a post appears when published and disappears when unpublished.
 - **Leads:** the contact page asks one question per card, confirms the answers, saves to the database, emails the student a confirmation and emails your team an alert. Failed emails are flagged in the admin, never lost.
 - **Reviews:** only approved reviews are shown. Student submissions wait for your approval. There are no sample reviews on purpose.
-- **Admin** (`/admin`): dashboard, leads (status, notes, search, CSV export), blog editor (draft, publish, unpublish, SEO preview), reviews, settings (studio details, founder photo).
+- **Admin** (`/admin`): dashboard, leads (status, notes, search, CSV export), blog editor (draft, publish, unpublish, SEO preview), gallery manager, reviews, settings (studio details, founder photo).
 
 ## Before you launch
 
-1. Replace the placeholder founder name, bio and photo (Admin, Settings).
-2. Review `frontend/src/content/legal.ts` and `compare.ts`. They are drafts, not legal advice, and must be checked against how your studio actually works.
+1. Replace the placeholder founder name and bio, and upload an approved founder photo (Admin, Settings). Until then, the site uses a meditation illustration rather than presenting a stock image as the founder.
+2. Review `frontend/src/content/legal.ts`. These pages are drafts, not legal advice, and must be checked against how your studio actually works.
 3. Confirm the studio details, hours and social links in Settings.
 4. Set `ADMIN_PASSWORD`, SMTP details, and your real `SITE_URL` / `NEXT_PUBLIC_SITE_URL`.
 5. Add real reviews from students who agreed to it. Do not invent them.
