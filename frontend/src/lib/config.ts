@@ -4,15 +4,18 @@ const vercelHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL ||
   process.env.VERCEL_URL;
 
-/** Public address of this website, with no trailing slash. */
-export const SITE_URL = (
+const rawSiteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')
-).replace(/\/+$/, '');
+).trim().replace(/\/+$/, '');
+
+/** Public address of this website, with no trailing slash. */
+export const SITE_URL = /^https?:\/\//i.test(rawSiteUrl) ? rawSiteUrl : `https://${rawSiteUrl}`;
 
 /** Where the backend API lives at runtime (injected by Vercel service binding or .env.local). */
 export function getBackendUrl(): string {
-  return (process.env.BACKEND_URL || 'http://localhost:4000').replace(/\/+$/, '');
+  const raw = (process.env.BACKEND_URL || 'http://localhost:4000').trim().replace(/\/+$/, '');
+  return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
 }
 
 export const DEFAULT_OG_IMAGE = '/img/og-default.jpg';

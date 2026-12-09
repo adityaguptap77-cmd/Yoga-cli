@@ -43,6 +43,7 @@ const config = {
   admin: {
     email: (process.env.ADMIN_EMAIL || 'admin@example.com').trim().toLowerCase(),
     password: process.env.ADMIN_PASSWORD || '',
+    passwordConfigured: Boolean(process.env.ADMIN_PASSWORD),
     usingDefaultPassword: false,
   },
   smtp: {
@@ -57,9 +58,13 @@ const config = {
 };
 
 if (!config.admin.password) {
-  if (isProd) throw new Error('ADMIN_PASSWORD must be set in production (see .env.example).');
-  config.admin.password = 'ChangeMe123!';
-  config.admin.usingDefaultPassword = true;
+  if (isProd) {
+    console.warn('[config] ADMIN_PASSWORD is not set in production; admin login is disabled until configured.');
+  } else {
+    config.admin.password = 'ChangeMe123!';
+    config.admin.passwordConfigured = true;
+    config.admin.usingDefaultPassword = true;
+  }
 }
 
 module.exports = config;

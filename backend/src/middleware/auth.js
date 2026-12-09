@@ -10,6 +10,7 @@ function cookieOptions() {
 }
 
 function credentialsValid(email, password) {
+  if (!config.admin.password) return false;
   const emailOk = safeEqual(String(email || '').trim().toLowerCase(), config.admin.email);
   const passOk = safeEqual(String(password || ''), config.admin.password);
   return emailOk && passOk;
