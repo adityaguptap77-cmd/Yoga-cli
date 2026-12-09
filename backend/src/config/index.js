@@ -1,10 +1,26 @@
 require('dotenv').config({ quiet: true });
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
 const isProd = process.env.NODE_ENV === 'production';
 const port = parseInt(process.env.PORT, 10) || 4000;
-const siteUrl = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl = (process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')).replace(/\/+$/, '');
+
+function isDirWritable(dir) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const defaultDbDir = path.join(root, 'data');
+const defaultUploadDir = path.join(root, 'uploads');
 
 const config = {
   root,
@@ -14,8 +30,16 @@ const config = {
   siteUrl,
   /** Browsers allowed to call this API directly. The frontend normally proxies, so this is a safety net. */
   corsOrigins: (process.env.CORS_ORIGINS || siteUrl).split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean),
-  dbPath: process.env.DB_PATH ? path.resolve(root, process.env.DB_PATH) : path.join(root, 'data', 'yovana.db'),
-  uploadDir: process.env.UPLOAD_DIR ? path.resolve(root, process.env.UPLOAD_DIR) : path.join(root, 'uploads'),
+  dbPath: process.env.DB_PATH
+    ? path.resolve(root, process.env.DB_PATH)
+    : isDirWritable(defaultDbDir)
+      ? path.join(defaultDbDir, 'yovana.db')
+      : path.join(os.tmpdir(), 'yovana.db'),
+  uploadDir: process.env.UPLOAD_DIR
+    ? path.resolve(root, process.env.UPLOAD_DIR)
+    : isDirWritable(defaultUploadDir)
+      ? defaultUploadDir
+      : path.join(os.tmpdir(), 'uploads'),
   admin: {
     email: (process.env.ADMIN_EMAIL || 'admin@example.com').trim().toLowerCase(),
     password: process.env.ADMIN_PASSWORD || '',

@@ -6,9 +6,10 @@ const nextConfig = {
   reactStrictMode: true,
   eslint: { ignoreDuringBuilds: true },
 
-  // The browser only ever talks to this app. API calls and uploaded images are proxied to the backend,
-  // so cookies stay same-site and no CORS setup is needed.
+  // Outside Vercel (local `npm run dev`), Next.js proxies /api and /uploads to the backend.
+  // On Vercel (including `vercel dev`), top-level rewrites in vercel.json route them directly to the backend service.
   async rewrites() {
+    if (process.env.VERCEL) return [];
     return [
       { source: '/api/:path*', destination: `${BACKEND_URL}/api/:path*` },
       { source: '/uploads/:path*', destination: `${BACKEND_URL}/uploads/:path*` },

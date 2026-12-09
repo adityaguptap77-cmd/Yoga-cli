@@ -9,7 +9,7 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 function createApp() {
   const app = express();
-  app.set('trust proxy', config.isProd ? 1 : false);
+  app.set('trust proxy', config.isProd || Boolean(process.env.VERCEL) ? 1 : false);
   app.disable('x-powered-by');
 
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, hsts: config.isProd }));

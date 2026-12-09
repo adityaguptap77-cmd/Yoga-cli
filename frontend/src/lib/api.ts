@@ -1,10 +1,11 @@
 /** Server-side data fetching. Runs only in Server Components, route handlers and metadata functions. */
 import { cache } from 'react';
-import { BACKEND_URL } from './config';
+import { getBackendUrl } from './config';
 import type { FormOptions, GalleryItem, Post, PostSummary, Review, Settings, Faq } from './types';
 
 async function get<T>(path: string): Promise<T | null> {
-  const res = await fetch(`${BACKEND_URL}/api${path}`, { cache: 'no-store' });
+  const url = new URL(`/api${path}`, getBackendUrl());
+  const res = await fetch(url, { cache: 'no-store' });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Backend request failed: ${path} (${res.status})`);
   return (await res.json()) as T;
