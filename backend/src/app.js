@@ -9,10 +9,10 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 function createApp() {
   const app = express();
-  app.set('trust proxy', config.isProd || Boolean(process.env.VERCEL) ? 1 : false);
+  app.set('trust proxy', config.isProd || Boolean(process.env.VERCEL) ? 1 : 'loopback');
   app.disable('x-powered-by');
 
-  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, hsts: config.isProd }));
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' }, hsts: config.isProd && config.siteUrl.startsWith('https://') }));
   app.use(cors({
     origin(origin, cb) {
       // Same-origin requests and server-to-server calls send no Origin header.
@@ -25,8 +25,9 @@ function createApp() {
   app.use(cookieParser());
 
   // Uploaded images (blog covers, founder photo). The frontend proxies /uploads to here.
-  app.use('/uploads', express.static(config.uploadDir, { maxAge: config.isProd ? '30d' : 0, immutable: config.isProd, fallthrough: false }));
+  app.use('/uploads', express.static(config.uploadDir, { maxAge: config.isProd ? '30d' : 0, immutable: config.isProd, fallthrough: true }));
 
+  app.get('/', (req, res) => res.json({ ok: true, service: 'yovana-yoga-api' }));
   app.use('/api', routes);
 
   app.use(notFound);

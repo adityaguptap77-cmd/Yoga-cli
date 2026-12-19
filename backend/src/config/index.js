@@ -1,9 +1,9 @@
-require('dotenv').config({ quiet: true });
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
+require('dotenv').config({ path: path.join(root, '.env'), quiet: true });
 const isProd = process.env.NODE_ENV === 'production';
 const port = parseInt(process.env.PORT, 10) || 4000;
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;

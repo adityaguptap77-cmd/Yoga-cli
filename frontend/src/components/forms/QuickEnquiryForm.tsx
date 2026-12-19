@@ -178,35 +178,39 @@ export default function QuickEnquiryForm({
             id="qe-interest"
             value={interest}
             aria-invalid={errors.interest ? true : undefined}
-            onChange={(e) => setInterest(e.target.value)}
+            onChange={(e) => { setInterest(e.target.value); if (errors.interest) setErrors((p) => ({ ...p, interest: '' })); }}
           >
             {options.interests.map((opt) => (
               <option key={opt} value={opt}>{opt}</option>
             ))}
           </select>
+          {errors.interest ? <p className="field-error">{errors.interest}</p> : null}
         </div>
       </div>
 
       <div className="field-row">
         <div className="field">
           <label className="label" htmlFor="qe-mode">Preferred format</label>
-          <select className="select" id="qe-mode" value={mode} onChange={(e) => setMode(e.target.value)}>
+          <select className="select" id="qe-mode" value={mode} aria-invalid={errors.mode ? true : undefined} onChange={(e) => { setMode(e.target.value); if (errors.mode) setErrors((p) => ({ ...p, mode: '' })); }}>
             {options.modes.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
+          {errors.mode ? <p className="field-error">{errors.mode}</p> : null}
         </div>
         <div className="field">
           <label className="label" htmlFor="qe-time">Preferred time</label>
-          <select className="select" id="qe-time" value={preferredTime} onChange={(e) => setPreferredTime(e.target.value)}>
+          <select className="select" id="qe-time" value={preferredTime} aria-invalid={errors.preferred_time ? true : undefined} onChange={(e) => { setPreferredTime(e.target.value); if (errors.preferred_time) setErrors((p) => ({ ...p, preferred_time: '' })); }}>
             {options.times.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
+          {errors.preferred_time ? <p className="field-error">{errors.preferred_time}</p> : null}
         </div>
       </div>
 
       <div className="field">
         <label className="label" htmlFor="qe-level">Your experience</label>
-        <select className="select" id="qe-level" value={level} onChange={(e) => setLevel(e.target.value)}>
+        <select className="select" id="qe-level" value={level} aria-invalid={errors.level ? true : undefined} onChange={(e) => { setLevel(e.target.value); if (errors.level) setErrors((p) => ({ ...p, level: '' })); }}>
           {options.levels.map((l) => <option key={l} value={l}>{l}</option>)}
         </select>
+        {errors.level ? <p className="field-error">{errors.level}</p> : null}
       </div>
 
       <div className="field">

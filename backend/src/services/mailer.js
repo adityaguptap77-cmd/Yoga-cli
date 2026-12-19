@@ -30,7 +30,8 @@ function getTransporter() {
 
 function fromAddress() {
   const from = config.smtp.from || config.smtp.user;
-  return from.includes('<') ? from : `"${settingsModel.get().site_name}" <${from}>`;
+  const siteName = String(settingsModel.get().site_name || 'Yovana Yog').replace(/"/g, '');
+  return from.includes('<') ? from : `"${siteName}" <${from}>`;
 }
 
 function render(template, data) {

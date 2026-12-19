@@ -1,6 +1,7 @@
 const galleryModel = require('../../models/gallery.model');
 const { saveImage, removeUpload } = require('../../middleware/upload');
 const { clean } = require('../../utils/validate');
+const { parsePositiveId } = require('../../utils/helpers');
 
 const CATEGORIES = ['Sound Healing', 'Yoga Therapy', 'Workshops', 'Sanctuary'];
 const isChecked = (value) => value === '1' || value === 'true' || value === true;
@@ -40,7 +41,8 @@ exports.list = (req, res) => {
 };
 
 exports.get = (req, res) => {
-  const item = galleryModel.findById(Number.parseInt(req.params.id, 10));
+  const id = parsePositiveId(req.params.id);
+  const item = id ? galleryModel.findById(id) : null;
   if (!item) return res.status(404).json({ ok: false, message: 'Gallery photo not found.' });
   res.json({ ok: true, item });
 };
@@ -59,8 +61,8 @@ exports.create = (req, res) => {
 };
 
 exports.update = (req, res) => {
-  const id = Number.parseInt(req.params.id, 10);
-  const existing = galleryModel.findById(id);
+  const id = parsePositiveId(req.params.id);
+  const existing = id ? galleryModel.findById(id) : null;
   if (!existing) return res.status(404).json({ ok: false, message: 'Gallery photo not found.' });
 
   const { data, errors } = readForm(req.body);
@@ -79,8 +81,8 @@ exports.update = (req, res) => {
 };
 
 exports.toggle = (req, res) => {
-  const id = Number.parseInt(req.params.id, 10);
-  const item = galleryModel.findById(id);
+  const id = parsePositiveId(req.params.id);
+  const item = id ? galleryModel.findById(id) : null;
   if (!item) return res.status(404).json({ ok: false, message: 'Gallery photo not found.' });
   const status = item.status === 'published' ? 'draft' : 'published';
   if (status === 'published' && !item.image) return res.status(422).json({ ok: false, message: 'Upload a photo before publishing this gallery item.' });
@@ -89,8 +91,8 @@ exports.toggle = (req, res) => {
 };
 
 exports.remove = (req, res) => {
-  const id = Number.parseInt(req.params.id, 10);
-  const item = galleryModel.findById(id);
+  const id = parsePositiveId(req.params.id);
+  const item = id ? galleryModel.findById(id) : null;
   if (!item) return res.status(404).json({ ok: false, message: 'Gallery photo not found.' });
   galleryModel.remove(id);
   removeUpload(item.image);

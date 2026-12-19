@@ -1,6 +1,7 @@
 const reviewModel = require('../../models/review.model');
 const { REVIEW_STATUSES } = require('../../constants/options');
 const { clean } = require('../../utils/validate');
+const { parsePositiveId } = require('../../utils/helpers');
 
 exports.list = (req, res) => {
   const filter = REVIEW_STATUSES.includes(req.query.status) ? req.query.status : '';
@@ -21,14 +22,16 @@ exports.create = (req, res) => {
 };
 
 exports.setStatus = (req, res) => {
+  const id = parsePositiveId(req.params.id);
   const status = REVIEW_STATUSES.includes(req.body.status) ? req.body.status : null;
   if (!status) return res.status(422).json({ ok: false, message: 'Choose a valid status.' });
-  reviewModel.setStatus(parseInt(req.params.id, 10), status);
+  if (!id || !reviewModel.setStatus(id, status)) return res.status(404).json({ ok: false, message: 'Review not found.' });
   const message = status === 'approved' ? 'Review approved and published.' : status === 'hidden' ? 'Review hidden.' : 'Review moved to pending.';
   res.json({ ok: true, message });
 };
 
 exports.remove = (req, res) => {
-  reviewModel.remove(parseInt(req.params.id, 10));
+  const id = parsePositiveId(req.params.id);
+  if (!id || !reviewModel.remove(id)) return res.status(404).json({ ok: false, message: 'Review not found.' });
   res.json({ ok: true, message: 'Review deleted.' });
 };

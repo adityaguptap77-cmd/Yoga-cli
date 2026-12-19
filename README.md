@@ -44,7 +44,7 @@ The browser only ever talks to the frontend. Next.js proxies `/api/*` and `/uplo
 
 Requires Node.js 20 or newer and npm.
 
-1. In VS Code, choose **File → Open Folder...** and open the `Yoga-cli` folder.
+1. In VS Code, choose **File → Open Folder...** and open the `Yovana-cli` folder.
 2. Open **Terminal → New Terminal**. From the project root, install the app dependencies:
 
    ```powershell

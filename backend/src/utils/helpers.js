@@ -78,7 +78,14 @@ function csvCell(value) {
   return '"' + s.replace(/"/g, '""') + '"';
 }
 
+function parsePositiveId(raw) {
+  const s = String(raw ?? '').trim();
+  if (!/^\d+$/.test(s)) return null;
+  const id = Number(s);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
 module.exports = {
   slugify, toDate, fmtDate, isoDate, truncate, escapeXml,
-  sha256, randomToken, safeEqual, readingMinutes, csvCell,
+  sha256, randomToken, safeEqual, readingMinutes, csvCell, parsePositiveId,
 };

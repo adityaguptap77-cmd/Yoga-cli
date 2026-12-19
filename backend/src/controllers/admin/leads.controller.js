@@ -1,7 +1,7 @@
 const leadModel = require('../../models/lead.model');
 const { LEAD_STATUS_VALUES } = require('../../constants/options');
 const { clean } = require('../../utils/validate');
-const { csvCell, fmtDate } = require('../../utils/helpers');
+const { csvCell, fmtDate, parsePositiveId } = require('../../utils/helpers');
 
 const PER_PAGE = 25;
 
@@ -34,11 +34,12 @@ exports.exportCsv = (req, res) => {
   }
   res.set('Content-Type', 'text/csv; charset=utf-8');
   res.set('Content-Disposition', `attachment; filename="leads-${new Date().toISOString().slice(0, 10)}.csv"`);
-  res.send('﻿' + lines.join('\r\n') + '\r\n');
+  res.send('\uFEFF' + lines.join('\r\n') + '\r\n');
 };
 
 exports.update = (req, res) => {
-  const id = parseInt(req.params.id, 10);
+  const id = parsePositiveId(req.params.id);
+  if (!id) return res.status(404).json({ ok: false, message: 'That lead no longer exists.' });
   const status = LEAD_STATUS_VALUES.includes(req.body.status) ? req.body.status : null;
   if (!status) return res.status(422).json({ ok: false, message: 'Choose a valid status.' });
   if (!leadModel.update(id, status, clean(req.body.notes, 2000))) return res.status(404).json({ ok: false, message: 'That lead no longer exists.' });
@@ -46,6 +47,7 @@ exports.update = (req, res) => {
 };
 
 exports.remove = (req, res) => {
-  leadModel.remove(parseInt(req.params.id, 10));
+  const id = parsePositiveId(req.params.id);
+  if (!id || !leadModel.remove(id)) return res.status(404).json({ ok: false, message: 'That lead no longer exists.' });
   res.json({ ok: true, message: 'Lead deleted.' });
 };

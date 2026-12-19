@@ -51,10 +51,11 @@ function findById(id) {
 }
 
 function uniqueSlug(base, ignoreId = 0) {
-  let slug = base || 'post';
+  const root = base || 'post';
+  let slug = root;
   let n = 2;
   const exists = db.prepare('SELECT 1 FROM blogs WHERE slug = ? AND id != ?');
-  while (exists.get(slug, ignoreId)) slug = `${base}-${n++}`;
+  while (exists.get(slug, ignoreId)) slug = `${root}-${n++}`;
   return slug;
 }
 

@@ -5,8 +5,18 @@ const { sha256, randomToken, safeEqual } = require('../utils/helpers');
 const COOKIE = 'yy_admin';
 const SESSION_HOURS = 12;
 
-function cookieOptions() {
-  return { httpOnly: true, sameSite: 'strict', secure: config.isProd, path: '/', maxAge: SESSION_HOURS * 3600 * 1000 };
+function isHttpsRequest(req) {
+  return Boolean(req && (req.secure || req.get('x-forwarded-proto') === 'https')) || config.siteUrl.startsWith('https://');
+}
+
+function cookieOptions(req) {
+  return {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: config.isProd && isHttpsRequest(req),
+    path: '/',
+    maxAge: SESSION_HOURS * 3600 * 1000,
+  };
 }
 
 function credentialsValid(email, password) {
@@ -16,18 +26,23 @@ function credentialsValid(email, password) {
   return emailOk && passOk;
 }
 
-function createSession(res) {
+function createSession(req, res) {
   const token = randomToken(32);
   const csrf = randomToken(16);
   sessionModel.create(sha256(token), csrf, Date.now() + SESSION_HOURS * 3600 * 1000);
-  res.cookie(COOKIE, token, cookieOptions());
+  res.cookie(COOKIE, token, cookieOptions(req));
   return csrf;
 }
 
 function destroySession(req, res) {
   const token = req.cookies && req.cookies[COOKIE];
   if (token) sessionModel.remove(sha256(token));
-  res.clearCookie(COOKIE, { path: '/' });
+  res.clearCookie(COOKIE, {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: config.isProd && isHttpsRequest(req),
+    path: '/',
+  });
 }
 
 function loadSession(req) {

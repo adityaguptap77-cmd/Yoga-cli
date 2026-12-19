@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { adminFetch, qs } from '@/lib/admin-api';
 import { fmtDate } from '@/lib/format';
 import type { AdminReview } from '@/lib/types';
@@ -10,7 +10,7 @@ import { useAdmin } from '@/components/admin/AdminProvider';
 
 const TABS = [['', 'All'], ['pending', 'Pending'], ['approved', 'Approved'], ['hidden', 'Hidden']] as const;
 
-export default function ReviewsAdminPage() {
+function ReviewsAdminPageInner() {
   const filter = useSearchParams().get('status') || '';
   const { flash, confirm, refresh } = useAdmin();
   const [reviews, setReviews] = useState<AdminReview[] | null>(null);
@@ -92,5 +92,13 @@ export default function ReviewsAdminPage() {
         <div className="panel"><h2>No reviews {filter ? 'with this status' : 'yet'}</h2><p className="muted">Student submissions from the Reviews page appear here for approval.</p></div>
       ) : <p className="muted">Loading</p>}
     </>
+  );
+}
+
+export default function ReviewsAdminPage() {
+  return (
+    <Suspense fallback={<p className="muted">Loading</p>}>
+      <ReviewsAdminPageInner />
+    </Suspense>
   );
 }

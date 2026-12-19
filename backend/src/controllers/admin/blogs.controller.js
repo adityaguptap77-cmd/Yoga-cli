@@ -2,7 +2,7 @@ const blogModel = require('../../models/blog.model');
 const settingsModel = require('../../models/settings.model');
 const { saveImage, removeUpload } = require('../../middleware/upload');
 const { renderMarkdown } = require('../../services/markdown');
-const { slugify, readingMinutes } = require('../../utils/helpers');
+const { slugify, readingMinutes, parsePositiveId } = require('../../utils/helpers');
 const { clean } = require('../../utils/validate');
 const { parseFaqs } = require('../blog.controller');
 
@@ -67,7 +67,8 @@ exports.list = (req, res) => {
 };
 
 exports.get = (req, res) => {
-  const post = blogModel.findById(parseInt(req.params.id, 10));
+  const id = parsePositiveId(req.params.id);
+  const post = id ? blogModel.findById(id) : null;
   if (!post) return res.status(404).json({ ok: false, message: 'Post not found.' });
   res.json({ ok: true, post: withFaqs(post), related: blogModel.latest(3, post.id) });
 };
@@ -92,8 +93,8 @@ exports.create = (req, res) => {
 };
 
 exports.update = (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const existing = blogModel.findById(id);
+  const id = parsePositiveId(req.params.id);
+  const existing = id ? blogModel.findById(id) : null;
   if (!existing) return res.status(404).json({ ok: false, message: 'Post not found.' });
 
   const { data, errors } = readForm(req.body, id);
@@ -118,8 +119,8 @@ exports.update = (req, res) => {
 };
 
 exports.toggle = (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const post = blogModel.findById(id);
+  const id = parsePositiveId(req.params.id);
+  const post = id ? blogModel.findById(id) : null;
   if (!post) return res.status(404).json({ ok: false, message: 'Post not found.' });
   if (post.status === 'published') {
     blogModel.setStatus(id, 'draft', post.published_at);
@@ -131,11 +132,10 @@ exports.toggle = (req, res) => {
 };
 
 exports.remove = (req, res) => {
-  const id = parseInt(req.params.id, 10);
-  const post = blogModel.findById(id);
-  if (post) {
-    blogModel.remove(id);
-    removeUpload(post.cover_image);
-  }
+  const id = parsePositiveId(req.params.id);
+  const post = id ? blogModel.findById(id) : null;
+  if (!post) return res.status(404).json({ ok: false, message: 'Post not found.' });
+  blogModel.remove(id);
+  removeUpload(post.cover_image);
   res.json({ ok: true, message: 'Post deleted.' });
 };

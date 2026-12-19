@@ -1,3 +1,4 @@
+const db = require('../db');
 const settingsModel = require('../models/settings.model');
 const blogModel = require('../models/blog.model');
 const reviewModel = require('../models/review.model');
@@ -7,7 +8,18 @@ const mailer = require('../services/mailer');
 const config = require('../config');
 
 exports.health = (req, res) => {
-  res.json({ ok: true, service: 'yovana-yoga-api', email: mailer.isConfigured() ? 'configured' : 'not configured', devDefaultPassword: Boolean(config.admin.usingDefaultPassword) });
+  try {
+    db.prepare('SELECT 1').get();
+    res.json({
+      ok: true,
+      service: 'yovana-yoga-api',
+      db: 'connected',
+      email: mailer.isConfigured() ? 'configured' : 'not configured',
+      devDefaultPassword: Boolean(config.admin.usingDefaultPassword),
+    });
+  } catch (err) {
+    res.status(503).json({ ok: false, service: 'yovana-yoga-api', db: 'error', message: err.message });
+  }
 };
 
 exports.settings = (req, res) => {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { adminFetch, qs } from '@/lib/admin-api';
 import { fmtDate } from '@/lib/format';
 import { LEAD_STATUSES, type Lead } from '@/lib/types';
@@ -60,7 +60,7 @@ function LeadRow({ lead, onChanged }: { lead: Lead; onChanged: () => void }) {
   );
 }
 
-export default function LeadsPage() {
+function LeadsPageInner() {
   const router = useRouter();
   const sp = useSearchParams();
   const status = sp.get('status') || '';
@@ -122,5 +122,13 @@ export default function LeadsPage() {
         <div className="panel"><h2>No leads {status || q ? 'match this filter' : 'yet'}</h2><p className="muted">{status || q ? 'Try clearing the filter or search.' : 'Submissions from the contact page will appear here as soon as they arrive.'}</p></div>
       ) : null}
     </>
+  );
+}
+
+export default function LeadsPage() {
+  return (
+    <Suspense fallback={<p className="muted">Loading</p>}>
+      <LeadsPageInner />
+    </Suspense>
   );
 }

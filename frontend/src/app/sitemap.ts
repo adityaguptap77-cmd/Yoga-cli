@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/config';
 import { getSitemapPosts } from '@/lib/api';
+import { toDate } from '@/lib/format';
 import { PAGES } from '@/content/legal';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...fixed.map(([p, priority, changeFrequency]) => ({ url: SITE_URL + (p === '/' ? '/' : p), lastModified: now, changeFrequency, priority })),
     ...posts.map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
-      lastModified: new Date((p.updated_at || p.published_at || '').replace(' ', 'T') + (/Z|[+-]\d\d:?\d\d$/.test(p.updated_at || '') ? '' : 'Z')),
+      lastModified: toDate(p.updated_at || p.published_at) || now,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
       ...(p.cover_image ? { images: [p.cover_image.startsWith('http') ? p.cover_image : SITE_URL + p.cover_image] } : {}),

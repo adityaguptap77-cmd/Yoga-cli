@@ -16,7 +16,7 @@ exports.login = (req, res) => {
   if (!credentialsValid(email, password)) {
     return res.status(401).json({ ok: false, message: 'That email and password do not match.' });
   }
-  const csrf = createSession(res);
+  const csrf = createSession(req, res);
   res.json({ ok: true, csrf, email: config.admin.email });
 };
 
