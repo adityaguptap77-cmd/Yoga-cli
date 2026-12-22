@@ -3,9 +3,11 @@ const db = require('../db');
 const COLUMNS = 'id, title, caption, category, image, alt, wide, status, sort_order, created_at, updated_at';
 const asItem = (row) => row ? { ...row, wide: Boolean(row.wide) } : null;
 
-function listPublished() {
-  return db.prepare(`SELECT ${COLUMNS} FROM gallery WHERE status = 'published' ORDER BY sort_order, id`)
-    .all().map(asItem);
+function listPublished(limit) {
+  const limitClause = limit === undefined ? '' : ' LIMIT ?';
+  const params = limit === undefined ? [] : [limit];
+  return db.prepare(`SELECT ${COLUMNS} FROM gallery WHERE status = 'published' ORDER BY sort_order, id${limitClause}`)
+    .all(...params).map(asItem);
 }
 
 function listAll() {

@@ -20,7 +20,7 @@ export default async function LegalPage({ params }: Props) {
   const s = await getSettings();
   return (
     <>
-      <PageHero title={hit.page.title} lede={`Last updated ${UPDATED}`} />
+      <PageHero eyebrow="Information" title={hit.page.title} lede={`Last updated ${UPDATED}`} />
       <section className="section-tight">
         <div className="container container-narrow">
           <article className="prose legal">

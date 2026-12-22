@@ -22,7 +22,7 @@ export default function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       <div className="section-head">
         <div>
           <span className="eyebrow">Client Reflections</span>
-          <h2 id="reviews-title">Words from Our Community</h2>
+          <h2 id="reviews-title">Experiences from our students</h2>
         </div>
         {reviews.length > 1 ? (
           <div className="reviews-controls">

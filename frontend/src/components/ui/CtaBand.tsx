@@ -10,8 +10,8 @@ interface CtaBandProps {
 }
 
 export default function CtaBand({
-  title = 'Begin at a pace that honours your body.',
-  text = 'Whether you are seeking therapeutic yoga, hormonal support, or a restorative sound bath, Neha will help you find the right starting point.',
+  title = 'Find the right place to begin.',
+  text = 'Tell us what you’re looking for. We’ll help you choose a practice, format, and pace that feels right.',
   whatsapp,
   phone,
 }: CtaBandProps) {
@@ -22,7 +22,7 @@ export default function CtaBand({
       <div className="container">
         <div className="cta-band">
           <div>
-            <span className="eyebrow" style={{ color: '#e4cfa9' }}>Begin Your Practice</span>
+            <span className="eyebrow" style={{ color: '#e4cfa9' }}>Your next step</span>
             <h2 id="cta-title">{title}</h2>
             <p>{text}</p>
           </div>

@@ -137,7 +137,12 @@ export const getFormOptions = cache(async (): Promise<FormOptions> => {
 });
 
 export const getHome = cache(async (): Promise<{ posts: PostSummary[]; reviews: Review[]; gallery: GalleryItem[] }> => {
-  return safeGet('/home', { posts: [], reviews: [], gallery: DEFAULT_GALLERY });
+  return safeGet('/home', { posts: [], reviews: [], gallery: DEFAULT_GALLERY.slice(0, 3) });
+});
+
+export const getGallery = cache(async (): Promise<GalleryItem[]> => {
+  const res = await safeGet<{ gallery?: GalleryItem[] }>('/gallery', { gallery: DEFAULT_GALLERY });
+  return res.gallery ?? DEFAULT_GALLERY;
 });
 
 export interface BlogListResult {

@@ -1,17 +1,20 @@
 import Link from 'next/link';
 import ServiceCard from '@/components/cards/ServiceCard';
 import PostCard from '@/components/cards/PostCard';
-import GallerySection from '@/components/home/GallerySection';
+import GalleryPreview from '@/components/home/GalleryPreview';
 import ReviewsCarousel from '@/components/home/ReviewsCarousel';
+import JourneySection from '@/components/home/JourneySection';
+import PracticeFinder from '@/components/home/PracticeFinder';
 import FaqSection from '@/components/home/FaqSection';
 import CtaBand from '@/components/ui/CtaBand';
 import Icon from '@/components/ui/Icon';
+import BreathOrb from '@/components/home/BreathOrb';
 import JsonLd from '@/components/seo/JsonLd';
 import { getHome, getSettings } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { businessLd, faqLd } from '@/lib/jsonld';
-import { HOME_FAQS } from '@/content/home';
+import { HOME_FAQS, JOURNEY } from '@/content/home';
 import { SOUND_SERVICES, YOGA_SERVICES } from '@/content/services';
 import { getFounderPhoto } from '@/lib/founder-photo';
 
@@ -39,13 +42,13 @@ export default async function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">{s.site_name} · {s.city} &amp; Online</span>
+            <span className="eyebrow">Yoga therapy &amp; sound healing · {s.city} &amp; online</span>
             <h1 id="hero-title" className="hero-lines">
-              <span className="line"><span>Rooted in breath,</span></span>
-              <span className="line"><span><em>tuned to healing.</em></span></span>
+              <span className="line"><span>Move gently,</span></span>
+              <span className="line"><span><em>rest deeply.</em></span></span>
             </h1>
             <p className="hero-sub">
-              A quiet sanctuary led by <strong>{s.founder_name}</strong> — Yoga Therapist &amp; Sound Healer. Personalised yoga therapy, women&apos;s wellness, mindful breathwork, and Himalayan singing bowl sessions crafted around your nervous system.
+              Personalised yoga therapy, breathwork, and Himalayan sound healing with <strong>{s.founder_name}</strong>—in {s.city} and live online.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/contact">Book a Session</Link>
@@ -57,7 +60,7 @@ export default async function HomePage() {
               ) : null}
             </div>
             <ul className="hero-pillars">
-              {['Yoga Therapy & Women’s Care', 'Himalayan Sound Healing', 'Studio & Live Online'].map((t) => (
+              {['Personalised yoga therapy', 'Women’s wellness', 'In-studio & live online'].map((t) => (
                 <li key={t}><Icon name="check" size={17} />{t}</li>
               ))}
             </ul>
@@ -71,7 +74,11 @@ export default async function HomePage() {
                 alt="Sunlit Yovana Yog sanctuary with woven cotton mat, organic bolsters, and hammered bronze Himalayan singing bowls"
                 width={1200}
                 height={896}
+                fetchPriority="high"
               />
+            </div>
+            <div className="hero-breath-cue">
+              <BreathOrb />
             </div>
             <div className="hero-float-card">
               <strong>{s.founder_name}</strong>
@@ -81,54 +88,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. About Neha Sehgal Preview */}
-      <section className="section section-sand" aria-labelledby="about-home-title">
-        <div className="container about-home">
-          <div className="about-portrait">
-            <div className="about-portrait-frame">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={founderPhoto.src}
-                alt={founderPhoto.alt}
-                width={800}
-                height={1000}
-              />
-            </div>
-            <div className="about-tag">
-              <strong>{s.founder_name}</strong>
-              <span>{s.founder_title}</span>
-            </div>
-          </div>
-
-          <div className="about-copy">
-            <span className="eyebrow">Meet Your Guide</span>
-            <h2 id="about-home-title">A personal, soulful space beyond performative yoga</h2>
-            <p className="about-role">{s.founder_name} — {s.founder_title}</p>
-            {s.founder_quote ? <blockquote className="quote">&ldquo;{s.founder_quote}&rdquo;</blockquote> : null}
-            <p style={{ color: 'var(--ink-2)' }}>
-              At {s.site_name}, every session begins by listening—to your posture, your breath, your energy, and the season of life you are moving through. Combining therapeutic yoga alignment, gentle pranayama, and vibrational sound healing, Neha creates unhurried spaces where healing feels natural and grounded.
-            </p>
-            <ul className="about-badges">
-              <li>Yoga Therapy</li>
-              <li>Himalayan Sound Healing</li>
-              <li>Women&apos;s &amp; Prenatal Care</li>
-              <li>Pranayama &amp; Kids Yoga</li>
-            </ul>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-              <Link className="btn btn-primary" href="/about">Read Neha&apos;s Story &amp; Qualifications</Link>
-              <Link className="btn btn-ghost" href="/contact">Book a Consultation</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. A concise preview of both kinds of sessions */}
       <section className="section" id="yoga-services" aria-labelledby="classes-title">
         <div className="container">
           <div className="section-head">
             <div>
               <span className="eyebrow">Move, Breathe &amp; Restore</span>
-              <h2 id="classes-title">Find a practice that meets you where you are</h2>
+              <h2 id="classes-title">Find a practice that feels right for you</h2>
             </div>
             <p>From therapeutic yoga to Himalayan sound, each session is shaped around your needs and pace.</p>
           </div>
@@ -152,10 +117,53 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4. Gallery: Sessions, Workshops & Sound Healing Experiences */}
-      <GallerySection items={gallery} />
+      <JourneySection steps={JOURNEY} />
+      <PracticeFinder />
 
-      {/* 5. Client Testimonials */}
+      <section className="section section-sand" aria-labelledby="about-home-title">
+        <div className="container about-home">
+          <div className="about-portrait">
+            <div className="about-portrait-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={founderPhoto.src}
+                alt={founderPhoto.alt}
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="about-tag">
+              <strong>{s.founder_name}</strong>
+              <span>{s.founder_title}</span>
+            </div>
+          </div>
+
+          <div className="about-copy">
+            <span className="eyebrow">Meet Your Guide</span>
+            <h2 id="about-home-title">A practice that begins by listening</h2>
+            <p className="about-role">{s.founder_name} — {s.founder_title}</p>
+            {s.founder_quote ? <blockquote className="quote">&ldquo;{s.founder_quote}&rdquo;</blockquote> : null}
+            <p style={{ color: 'var(--ink-2)' }}>
+              Every session begins with a conversation about what you need and how you feel. {s.founder_name} brings together therapeutic movement, gentle breathwork, and sound in a calm, supportive setting.
+            </p>
+            <ul className="about-badges">
+              <li>Yoga Therapy</li>
+              <li>Himalayan Sound Healing</li>
+              <li>Women&apos;s &amp; Prenatal Care</li>
+              <li>Pranayama &amp; Kids Yoga</li>
+            </ul>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+              <Link className="btn btn-primary" href="/about">Meet {s.founder_name.split(' ')[0]}</Link>
+              <Link className="btn btn-ghost" href="/contact">Ask a question</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <GalleryPreview items={gallery} />
+
       <section className="section section-sand" aria-labelledby="reviews-title">
         <div className="container">
           {reviews.length ? (
@@ -170,7 +178,7 @@ export default async function HomePage() {
               <div className="section-head">
                 <div>
                   <span className="eyebrow">Reflections</span>
-                  <h2 id="reviews-title">Client Experiences</h2>
+                  <h2 id="reviews-title">Experiences from our students</h2>
                 </div>
               </div>
               <div className="empty-panel">
@@ -183,14 +191,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Journal */}
       {posts.length ? (
         <section className="section" aria-labelledby="journal-title">
           <div className="container">
             <div className="section-head">
               <div>
                 <span className="eyebrow">Notes &amp; Reflections</span>
-                <h2 id="journal-title">From the Yovana Journal</h2>
+                <h2 id="journal-title">Yoga, breath &amp; everyday wellbeing</h2>
               </div>
               <Link className="text-link" href="/blog">All articles <Icon name="arrow" size={17} /></Link>
             </div>
@@ -199,12 +206,11 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* 7. Grouped FAQs */}
       <FaqSection faqs={HOME_FAQS} />
 
       <CtaBand
-        title="Have questions before booking?"
-        text="Share what you are looking for and find a session that feels right for you."
+        title="Start with a conversation."
+        text="Share what you need, and we’ll help you find a practice that feels right."
         whatsapp={s.whatsapp}
         phone={s.phone}
       />

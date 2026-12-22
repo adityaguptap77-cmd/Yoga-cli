@@ -269,8 +269,8 @@ export default function BookingStepper({ options, preselect, siteName }: { optio
           <h2 className="step-title" style={{ float: 'none' }}>Thank you, {done?.name || 'friend'}.</h2>
           <p>
             {done?.emailConfigured
-              ? `Your request is in. We have emailed a confirmation to ${done.email}, and a teacher will contact you within one working day to fix your free trial class.`
-              : 'Your request is in. A teacher will contact you within one working day to fix your free trial class.'}
+              ? `Your request is in. We have emailed a confirmation to ${done.email}, and a teacher will contact you within one working day to arrange your free trial class.`
+              : 'Your request is in. A teacher will contact you within one working day to arrange your free trial class.'}
           </p>
           <Link className="btn btn-ghost" href="/blog">Read the journal while you wait</Link>
         </div>

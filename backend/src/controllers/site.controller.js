@@ -41,7 +41,7 @@ exports.home = (req, res) => {
     ok: true,
     posts: blogModel.latest(3),
     reviews: reviewModel.listApproved(8),
-    gallery: galleryModel.listPublished(),
+    gallery: galleryModel.listPublished(3),
   });
 };
 

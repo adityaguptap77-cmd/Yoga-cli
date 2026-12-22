@@ -24,8 +24,11 @@ export default function JourneySection({ steps }: { steps: Step[] }) {
     <section className={`section journey ${inView ? 'is-in' : ''}`} aria-labelledby="journey-title" ref={ref}>
       <div className="container">
         <div className="section-head">
-          <h2 id="journey-title">From first message to first class</h2>
-          <p>No forms that disappear into a void. A real person replies, usually within one working day.</p>
+          <div>
+            <span className="eyebrow">Your first session</span>
+            <h2 id="journey-title">A clear, personal path to your first class</h2>
+          </div>
+          <p>Start with a conversation. We’ll help you choose a session and a pace that feels comfortable.</p>
         </div>
         <ol className="journey-list">
           {steps.map((j, i) => (

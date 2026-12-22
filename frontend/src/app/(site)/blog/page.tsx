@@ -33,7 +33,11 @@ export default async function BlogPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHero title={category || 'The journal'} lede="Practical guides on yoga, breathing and everyday wellness, written by our teachers for people with busy lives in India." />
+      <PageHero
+        eyebrow="The Yovana Journal"
+        title={category || 'Yoga, breath & everyday wellbeing'}
+        lede="Thoughtful, practical reads on yoga, breathwork, sound, and everyday wellbeing."
+      />
       <section className="section-tight">
         <div className="container">
           {categories.length > 1 || category ? (
@@ -67,7 +71,7 @@ export default async function BlogPage({ searchParams }: Props) {
           )}
         </div>
       </section>
-      <CtaBand title="Read it, then try it." text="A teacher can show you in one class what an article takes a page to explain." />
+      <CtaBand title="Take the next step at your own pace." text="A teacher can help you explore these ideas through a personalised session." />
     </>
   );
 }

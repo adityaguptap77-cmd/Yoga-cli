@@ -30,13 +30,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHero
-        title="Book a session or send an enquiry"
-        lede="Share what you are looking for—whether Yoga Therapy, a Sound Bath, or a 1:1 consultation—and Neha will get back to you personally."
+        eyebrow="Contact"
+        title="Start with a conversation"
+        lede="Tell us what you’re looking for. We’ll follow up within one working day and help you choose a session that feels right."
       />
       <section className="section-tight" id="enquiry">
         <div className="container contact-grid">
           <aside aria-label="Studio details">
-            <span className="eyebrow">Direct Connection</span>
+            <span className="eyebrow">A personal reply</span>
             <h2>What happens next</h2>
             <ol className="next-steps">
               <li>You receive an immediate confirmation once you submit.</li>

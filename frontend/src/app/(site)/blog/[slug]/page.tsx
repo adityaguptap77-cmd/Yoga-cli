@@ -79,7 +79,7 @@ export default async function PostPage({ params }: Props) {
         </div>
       </article>
 
-      <CtaBand title="Want a teacher to guide you?" text="Book a free trial class and try these ideas with someone watching your form." />
+      <CtaBand title="Put what you’ve learned into practice." text="Book a free trial class and explore these ideas with a teacher who can guide you." />
 
       {related.length ? (
         <section className="section" aria-labelledby="related-title">

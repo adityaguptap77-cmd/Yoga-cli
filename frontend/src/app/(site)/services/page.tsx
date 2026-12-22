@@ -24,8 +24,9 @@ export default async function ServicesPage() {
     <>
       <JsonLd data={servicesLd(s, SERVICES)} />
       <PageHero
-        title="A gentler way to move, breathe & rest"
-        lede="Explore yoga therapy and Himalayan sound healing, thoughtfully adapted to your body, your season of life, and the kind of rest you need."
+        eyebrow="Our sessions"
+        title="Yoga &amp; sound, shaped around you"
+        lede={`Explore personalised yoga therapy, breathwork, women’s wellness, and Himalayan sound healing with ${s.founder_name} in ${s.city} and online.`}
       />
 
       <section className="section-tight" id="yoga-services" aria-labelledby="yoga-list-title">
@@ -33,9 +34,9 @@ export default async function ServicesPage() {
           <div className="section-head">
             <div>
               <span className="eyebrow">Move &amp; Breathe</span>
-              <h2 id="yoga-list-title">Yoga for every season of life</h2>
+              <h2 id="yoga-list-title">Movement, support &amp; stillness</h2>
             </div>
-            <p>Choose a practice, then open a card to see what the session includes and who it may suit.</p>
+            <p>Open a card to see who each practice is for, what it includes, and how to enquire.</p>
           </div>
           <div className="services-grid">
             {YOGA_SERVICES.map((svc, i) => (
@@ -56,9 +57,9 @@ export default async function ServicesPage() {
           <div className="section-head">
             <div>
               <span className="eyebrow">Listen &amp; Restore</span>
-              <h2 id="sound-list-title">Himalayan sound healing</h2>
+              <h2 id="sound-list-title">Sound to settle, rest &amp; reconnect</h2>
             </div>
-            <p>Singing bowls, guided breath, and quiet spaces for personal restoration or shared stillness.</p>
+            <p>Choose a private session, a group sound bath, or a guided meditation with singing bowls.</p>
           </div>
           <div className="services-grid">
             {SOUND_SERVICES.map((svc, i) => (
@@ -78,7 +79,7 @@ export default async function ServicesPage() {
         <div className="container container-narrow">
           <div className="callout">
             <span className="eyebrow">Personal Guidance</span>
-            <h2>Unsure where to begin?</h2>
+            <h2>Not sure which session to choose?</h2>
             <p>
               Whether you are managing chronic stiffness, looking for safe prenatal movement, or curious about trying your first sound bath, share a few words with Neha and she will recommend the gentlest starting point.
             </p>

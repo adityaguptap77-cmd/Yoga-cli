@@ -30,7 +30,7 @@ export default function SiteFooter({ settings: s }: { settings: Settings }) {
               <span className="brand-sub">{s.founder_name}</span>
             </span>
           </Link>
-          <p>{s.tagline}. Therapeutic yoga, breathwork, and Himalayan sound healing in {s.city} &amp; live online.</p>
+          <p>{s.tagline}. Personalised yoga therapy and sound healing in {s.city} and online.</p>
           {social.length ? (
             <ul className="social">
               {social.map((x) => (
@@ -43,13 +43,13 @@ export default function SiteFooter({ settings: s }: { settings: Settings }) {
         <nav className="footer-col" aria-label="Explore">
           <h2>Explore</h2>
           <ul>
-            <li><Link href="/services">Yoga Services</Link></li>
+            <li><Link href="/services">Yoga &amp; Sound</Link></li>
             <li><Link href="/services#sound-healing">Sound Healing</Link></li>
-            <li><Link href="/about">About {s.founder_name}</Link></li>
-            <li><Link href="/#gallery">Gallery</Link></li>
-            <li><Link href="/reviews">Testimonials</Link></li>
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/gallery">Gallery</Link></li>
+            <li><Link href="/reviews">Reviews</Link></li>
             <li><Link href="/blog">Journal</Link></li>
-            <li><Link href="/contact">Book / Enquire</Link></li>
+            <li><Link href="/contact">Book a Session</Link></li>
           </ul>
         </nav>
 

@@ -9,7 +9,7 @@ import { buildWhatsAppHref } from '@/lib/whatsapp';
 const NAV = [
   { href: '/services', label: 'Yoga & Sound' },
   { href: '/about', label: 'About' },
-  { href: '/#gallery', label: 'Gallery' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Reviews' },
   { href: '/blog', label: 'Journal' },
 ];

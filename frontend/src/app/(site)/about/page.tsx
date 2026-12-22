@@ -25,8 +25,9 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        title={`${s.founder_name} — ${s.founder_title}`}
-        lede="Holding peaceful, deeply personal spaces where therapeutic yoga, conscious breath, and Himalayan sound healing come together."
+        eyebrow="About Yovana Yog"
+        title={`Meet ${s.founder_name}`}
+        lede="Yoga therapy and sound healing, guided with care and shaped around your needs."
       />
 
       <section className="section-tight" aria-labelledby="founder-title">
@@ -45,7 +46,7 @@ export default async function AboutPage() {
 
           <div className="founder-body">
             <span className="eyebrow">Founder &amp; Guide</span>
-            <h2 id="founder-title">{s.founder_name}</h2>
+            <h2 id="founder-title">A practice shaped by listening</h2>
             <p className="founder-role">{s.founder_title} · {s.site_name}</p>
             {s.founder_quote ? <blockquote className="quote">&ldquo;{s.founder_quote}&rdquo;</blockquote> : null}
             {s.founder_bio.split(/\n{2,}/).filter(Boolean).map((para, i) => (
@@ -94,7 +95,7 @@ export default async function AboutPage() {
           <div className="section-head">
             <div>
               <span className="eyebrow">Credentials &amp; Training</span>
-              <h2 id="qual-title">Qualifications &amp; Specialisations</h2>
+              <h2 id="qual-title">Training, qualifications &amp; areas of focus</h2>
             </div>
             <p>Rooted in dedicated study across classical yoga therapy, sound resonance, and life-stage wellness.</p>
           </div>
@@ -114,7 +115,7 @@ export default async function AboutPage() {
         <div className="container split">
           <div className="split-sticky">
             <span className="eyebrow">Our Commitments</span>
-            <h2 id="values-title">What you can always expect here</h2>
+            <h2 id="values-title">Care, clarity, and a pace that feels right</h2>
             <p className="lede">Four quiet promises we keep for every person who walks into a session.</p>
           </div>
           <ol className="principles">
