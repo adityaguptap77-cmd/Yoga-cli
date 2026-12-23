@@ -12,7 +12,6 @@ import BreathOrb from '@/components/home/BreathOrb';
 import JsonLd from '@/components/seo/JsonLd';
 import { getHome, getSettings } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
-import { buildWhatsAppHref } from '@/lib/whatsapp';
 import { businessLd, faqLd } from '@/lib/jsonld';
 import { HOME_FAQS, JOURNEY } from '@/content/home';
 import { SOUND_SERVICES, YOGA_SERVICES } from '@/content/services';
@@ -30,7 +29,6 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const [s, { posts, reviews, gallery }] = await Promise.all([getSettings(), getHome()]);
-  const wa = buildWhatsAppHref(s.whatsapp, s.phone);
   const founderPhoto = getFounderPhoto(s.founder_photo, s.founder_name, s.founder_title, s.site_name);
   const homeServices = [...YOGA_SERVICES.filter((svc) => svc.featured), ...SOUND_SERVICES.slice(0, 2)];
 
@@ -53,11 +51,6 @@ export default async function HomePage() {
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/contact">Book a Session</Link>
               <Link className="btn btn-ghost" href="#yoga-services">Explore Sessions</Link>
-              {wa.external ? (
-                <a className="btn btn-whatsapp" href={wa.href} target="_blank" rel="noopener noreferrer">
-                  <Icon name="whatsapp" size={18} /> WhatsApp
-                </a>
-              ) : null}
             </div>
             <ul className="hero-pillars">
               {['Personalised yoga therapy', 'Women’s wellness', 'In-studio & live online'].map((t) => (
