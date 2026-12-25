@@ -1,4 +1,5 @@
 const config = require('./config');
+const db = require('./db');
 const { createApp } = require('./app');
 const { seedBlogs, seedReviews, seedGallery } = require('./services/seed.service');
 const settingsModel = require('./models/settings.model');
@@ -16,6 +17,8 @@ if (require.main === module) {
     console.log(`  Admin sign-in: ${config.admin.email}`);
     if (config.admin.usingDefaultPassword) {
       console.log('  WARNING: ADMIN_PASSWORD is not set, so the default password "ChangeMe123!" is in use. Set one in .env.');
+    } else if (config.admin.weakPassword) {
+      console.log('  WARNING: ADMIN_PASSWORD is shorter than 10 characters. Use a stronger password before deploying.');
     }
     console.log(`  Email (SMTP): ${mailer.isConfigured() ? 'configured' : 'NOT configured. Leads are saved, but no emails will be sent'}`);
     console.log(`  Website address (for email links and CORS): ${config.siteUrl}`);
@@ -26,7 +29,10 @@ if (require.main === module) {
   });
 
   function shutdown() {
-    server.close(() => process.exit(0));
+    server.close(() => {
+      try { db.close(); } catch { /* ignore */ }
+      process.exit(0);
+    });
     setTimeout(() => process.exit(1), 5000).unref();
   }
   process.on('SIGINT', shutdown);

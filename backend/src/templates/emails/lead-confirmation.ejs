@@ -7,7 +7,7 @@
       <tr><td style="background:#1b2d24;padding:22px 28px;color:#f4efe6;font-family:Georgia,serif;font-size:22px;"><%= settings.site_name %></td></tr>
       <tr><td style="padding:28px;">
         <h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:normal;font-size:26px;line-height:1.25;">Thank you, <%= lead.name.split(' ')[0] %>. We have received your enquiry.</h1>
-        <p style="margin:0 0 18px;font-size:16px;line-height:1.6;">Neha or a studio coordinator will contact you on <strong><%= lead.phone %></strong> within one working day to confirm your session. Here is what you shared:</p>
+        <p style="margin:0 0 18px;font-size:16px;line-height:1.6;"><%= (settings.founder_name || 'Our team').trim().split(/\s+/)[0] %> or a studio coordinator will contact you on <strong><%= lead.phone %></strong> within one working day to confirm your session. Here is what you shared:</p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #ddd3c1;font-size:15px;">
           <% [['Session', lead.interest], ['Experience', lead.level], ['Format', lead.mode], ['Preferred time', lead.preferred_time], ['Message', lead.message || 'None']].forEach(function (row) { %>
           <tr><td style="padding:10px 0;border-bottom:1px solid #ddd3c1;color:#5a655b;width:130px;vertical-align:top;"><%= row[0] %></td><td style="padding:10px 0;border-bottom:1px solid #ddd3c1;font-weight:bold;"><%= row[1] %></td></tr>

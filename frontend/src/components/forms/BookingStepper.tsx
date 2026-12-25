@@ -15,7 +15,11 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
 const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}\s.'’-]{1,79}$/u;
 
 function normalisePhone(v: string) {
-  const d = String(v || '').replace(/[^\d+]/g, '').replace(/^\+?91/, '').replace(/^0+/, '');
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length === 14 && d.startsWith('0091')) d = d.slice(4);
+  else if (d.length === 13 && d.startsWith('910')) d = d.slice(3);
+  else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
   return /^[6-9]\d{9}$/.test(d) ? d : '';
 }
 
@@ -76,8 +80,12 @@ export default function BookingStepper({ options, preselect, siteName }: { optio
   const cards = useRef<(HTMLFieldSetElement | HTMLDivElement | null)[]>([]);
   const form = useRef<HTMLFormElement | null>(null);
   const mounted = useRef(false);
+  const chooseTimer = useRef<number | null>(null);
   const [ready, setReady] = useState(false); // inert until hydrated, so an early Enter cannot submit natively
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    setReady(true);
+    return () => { if (chooseTimer.current !== null) window.clearTimeout(chooseTimer.current); };
+  }, []);
 
   const reduce = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const set = <K extends keyof Values>(k: K, v: Values[K]) => setValues((prev) => ({ ...prev, [k]: v }));
@@ -117,7 +125,8 @@ export default function BookingStepper({ options, preselect, siteName }: { optio
     set(key, value as never);
     clearError(key);
     // A short beat so the choice registers, then the next card slides in.
-    window.setTimeout(() => setCurrent((c) => (c === index ? c + 1 : c)), reduce() ? 0 : 320);
+    if (chooseTimer.current !== null) window.clearTimeout(chooseTimer.current);
+    chooseTimer.current = window.setTimeout(() => setCurrent((c) => (c === index ? c + 1 : c)), reduce() ? 0 : 320);
   };
 
   const submit = async (e: FormEvent) => {
@@ -149,6 +158,7 @@ export default function BookingStepper({ options, preselect, siteName }: { optio
       } else if (res.status === 422 && data.errors) {
         const firstIdx = STEPS.findIndex((s) => data.errors[s.key]);
         if (firstIdx >= 0) { setErrors((er) => ({ ...er, [STEPS[firstIdx].key]: data.errors[STEPS[firstIdx].key] })); go(firstIdx); }
+        else if (data.errors.consent) { setErrors((er) => ({ ...er, review: data.errors.consent })); go(REVIEW_INDEX); }
         else setAlert(data.message || 'Please check your answers and try again.');
       } else {
         setAlert(data.message || 'We could not send your request. Please try again in a moment.');
@@ -247,7 +257,7 @@ export default function BookingStepper({ options, preselect, siteName }: { optio
           </dl>
           <label className="consent">
             <input type="checkbox" name="consent" checked={values.consent} onChange={(e) => { set('consent', e.target.checked); clearError('review'); }} />
-            <span>I agree that {siteName} may contact me about my class, as described in the <Link href="/privacy-policy" target="_blank" rel="noopener">privacy policy</Link>.</span>
+            <span>I agree that {siteName} may contact me about my class, as described in the <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</Link>.</span>
           </label>
           <p className="field-error" id="e-consent">{errors.review}</p>
           <div className="hp" aria-hidden="true">

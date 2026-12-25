@@ -128,8 +128,8 @@ export default function BlogEditor({ id }: { id?: number }) {
         </div>
         <div className="actions">
           <Link className="btn btn-quiet" href="/admin/blogs">Back to posts</Link>
-          {!isNew ? <Link className="btn btn-quiet" href={`/admin/blogs/${id}/preview`} target="_blank" rel="noopener">Preview</Link> : null}
-          {!isNew && published ? <a className="btn btn-quiet" href={`/blog/${f.slug}`} target="_blank" rel="noopener">View live</a> : null}
+          {!isNew ? <Link className="btn btn-quiet" href={`/admin/blogs/${id}/preview`} target="_blank" rel="noopener noreferrer">Preview</Link> : null}
+          {!isNew && published ? <a className="btn btn-quiet" href={`/blog/${f.slug}`} target="_blank" rel="noopener noreferrer">View live</a> : null}
         </div>
       </div>
 

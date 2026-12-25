@@ -13,39 +13,55 @@ const { REVIEWS } = require('../seeds/reviews');
 const { GALLERY_ITEMS } = require('../seeds/gallery-items');
 
 function seedBlogs() {
-  if (blogModel.countAll() > 0) return 0;
-  const base = Date.now();
-  POSTS.forEach((p, i) => {
-    const publishedAt = new Date(base - (POSTS.length - i) * 4 * 86400000).toISOString().replace('T', ' ').slice(0, 19);
-    blogModel.create({
-      slug: p.slug,
-      title: p.title,
-      excerpt: p.excerpt,
-      content_md: p.content_md,
-      content_html: renderMarkdown(p.content_md),
-      cover_image: p.cover_image,
-      cover_alt: p.cover_alt,
-      meta_title: p.meta_title,
-      meta_description: p.meta_description,
-      keywords: p.keywords,
-      faqs: JSON.stringify(p.faqs),
-      author: 'Neha Sehgal · Yovana Yog',
-      category: p.category,
-      status: 'published',
-      reading_minutes: readingMinutes(p.content_md),
-      published_at: publishedAt,
-    });
-  });
-  return POSTS.length;
+  const alreadySeeded = db.prepare('SELECT 1 FROM app_migrations WHERE key = ?').get('seed_blogs_v1');
+  if (alreadySeeded) return 0;
+  return db.transaction(() => {
+    let seeded = 0;
+    if (blogModel.countAll() === 0) {
+      const base = Date.now();
+      POSTS.forEach((p, i) => {
+        const publishedAt = new Date(base - (POSTS.length - i) * 4 * 86400000).toISOString().replace('T', ' ').slice(0, 19);
+        blogModel.create({
+          slug: p.slug,
+          title: p.title,
+          excerpt: p.excerpt,
+          content_md: p.content_md,
+          content_html: renderMarkdown(p.content_md),
+          cover_image: p.cover_image,
+          cover_alt: p.cover_alt,
+          meta_title: p.meta_title,
+          meta_description: p.meta_description,
+          keywords: p.keywords,
+          faqs: JSON.stringify(p.faqs),
+          author: 'Neha Sehgal · Yovana Yog',
+          category: p.category,
+          status: 'published',
+          reading_minutes: readingMinutes(p.content_md),
+          published_at: publishedAt,
+        });
+      });
+      seeded = POSTS.length;
+    }
+    db.prepare('INSERT INTO app_migrations (key) VALUES (?)').run('seed_blogs_v1');
+    return seeded;
+  })();
 }
 
 function seedReviews() {
-  const count = db.prepare('SELECT COUNT(*) AS n FROM reviews').get().n;
-  if (count > 0) return 0;
-  REVIEWS.forEach((r) => {
-    reviewModel.create(r, 'approved', 'seed');
-  });
-  return REVIEWS.length;
+  const alreadySeeded = db.prepare('SELECT 1 FROM app_migrations WHERE key = ?').get('seed_reviews_v1');
+  if (alreadySeeded) return 0;
+  return db.transaction(() => {
+    let seeded = 0;
+    const count = db.prepare('SELECT COUNT(*) AS n FROM reviews').get().n;
+    if (count === 0) {
+      REVIEWS.forEach((r) => {
+        reviewModel.create(r, 'approved', 'seed');
+      });
+      seeded = REVIEWS.length;
+    }
+    db.prepare('INSERT INTO app_migrations (key) VALUES (?)').run('seed_reviews_v1');
+    return seeded;
+  })();
 }
 
 function seedGallery() {

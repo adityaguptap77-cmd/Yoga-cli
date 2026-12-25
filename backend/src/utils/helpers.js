@@ -5,7 +5,7 @@ function slugify(text) {
   return String(text || '')
     .toLowerCase()
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
@@ -74,7 +74,7 @@ function readingMinutes(text) {
 /** Stop spreadsheet apps from executing cell content that starts with a formula character. */
 function csvCell(value) {
   let s = String(value ?? '');
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/^[\t\r\n ]*[=+\-@]/.test(s) || /^[\t\r]/.test(s)) s = "'" + s;
   return '"' + s.replace(/"/g, '""') + '"';
 }
 

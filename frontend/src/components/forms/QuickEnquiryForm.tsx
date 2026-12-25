@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Icon from '../ui/Icon';
 import type { FormOptions } from '@/lib/types';
 
@@ -9,7 +9,11 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
 const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}\s.'’-]{1,79}$/u;
 
 function normalisePhone(v: string) {
-  const d = String(v || '').replace(/[^\d+]/g, '').replace(/^\+?91/, '').replace(/^0+/, '');
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length === 14 && d.startsWith('0091')) d = d.slice(4);
+  else if (d.length === 13 && d.startsWith('910')) d = d.slice(3);
+  else if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
   return /^[6-9]\d{9}$/.test(d) ? d : '';
 }
 
@@ -37,6 +41,8 @@ export default function QuickEnquiryForm({
   const [alert, setAlert] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<{ name: string; email: string; emailConfigured: boolean } | null>(null);
+  const [ready, setReady] = useState(false); // inert until hydrated, so an early submit cannot fall back to a native GET
+  useEffect(() => setReady(true), []);
 
   const validateAll = () => {
     const e: Record<string, string> = {};
@@ -114,6 +120,8 @@ export default function QuickEnquiryForm({
           onClick={() => {
             setDone(null);
             setMessage('');
+            setErrors({});
+            setAlert('');
           }}
         >
           Send another enquiry
@@ -123,7 +131,7 @@ export default function QuickEnquiryForm({
   }
 
   return (
-    <form className="enquiry-card" noValidate onSubmit={submit} aria-label="Session enquiry form">
+    <form className="enquiry-card" noValidate inert={!ready} onSubmit={submit} aria-label="Session enquiry form">
       <div className="field-row">
         <div className="field">
           <label className="label" htmlFor="qe-name">Full name</label>
@@ -232,7 +240,7 @@ export default function QuickEnquiryForm({
           checked={consent}
           onChange={(e) => { setConsent(e.target.checked); if (errors.consent) setErrors((p) => ({ ...p, consent: '' })); }}
         />
-        <span>I agree that {siteName} may contact me regarding my enquiry, per the <Link href="/privacy-policy" target="_blank" rel="noopener">privacy policy</Link>.</span>
+        <span>I agree that {siteName} may contact me regarding my enquiry, per the <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</Link>.</span>
       </label>
       {errors.consent ? <p className="field-error">{errors.consent}</p> : null}
 

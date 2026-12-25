@@ -6,7 +6,8 @@ const { parsePositiveId } = require('../../utils/helpers');
 const CATEGORIES = ['Sound Healing', 'Yoga Therapy', 'Workshops', 'Sanctuary'];
 const isChecked = (value) => value === '1' || value === 'true' || value === true;
 
-function readForm(body) {
+function readForm(rawBody) {
+  const body = rawBody && typeof rawBody === 'object' && !Array.isArray(rawBody) ? rawBody : {};
   const errors = [];
   const title = clean(body.title, 120);
   const caption = clean(body.caption, 600);
@@ -56,7 +57,13 @@ exports.create = (req, res) => {
     if (image.path) removeUpload(image.path);
     return res.status(422).json({ ok: false, message: errors[0], errors });
   }
-  const item = galleryModel.create({ ...data, image: image.path });
+  let item;
+  try {
+    item = galleryModel.create({ ...data, image: image.path });
+  } catch (err) {
+    removeUpload(image.path);
+    throw err;
+  }
   res.status(201).json({ ok: true, item, message: data.status === 'published' ? 'Gallery photo published.' : 'Gallery photo saved as a draft.' });
 };
 
@@ -68,14 +75,21 @@ exports.update = (req, res) => {
   const { data, errors } = readForm(req.body);
   const upload = saveImage(req.file);
   if (upload.error) errors.push(upload.error);
-  const image = upload.path || (isChecked(req.body.remove_image) ? '' : existing.image);
+  const removeImage = req.body && isChecked(req.body.remove_image);
+  const image = upload.path || (removeImage ? '' : existing.image);
   if (!image && data.status === 'published') errors.push('Upload a photo before publishing this gallery item.');
   if (errors.length) {
     if (upload.path) removeUpload(upload.path);
     return res.status(422).json({ ok: false, message: errors[0], errors });
   }
 
-  const item = galleryModel.update(id, { ...data, image });
+  let item;
+  try {
+    item = galleryModel.update(id, { ...data, image });
+  } catch (err) {
+    if (upload.path) removeUpload(upload.path);
+    throw err;
+  }
   if (existing.image !== image) removeUpload(existing.image);
   res.json({ ok: true, item, message: data.status === 'published' ? 'Gallery photo updated.' : 'Gallery photo saved as a draft.' });
 };

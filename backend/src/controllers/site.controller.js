@@ -15,10 +15,11 @@ exports.health = (req, res) => {
       service: 'yovana-yoga-api',
       db: 'connected',
       email: mailer.isConfigured() ? 'configured' : 'not configured',
-      devDefaultPassword: Boolean(config.admin.usingDefaultPassword),
+      ...(!config.isProd ? { devDefaultPassword: Boolean(config.admin.usingDefaultPassword) } : {}),
     });
   } catch (err) {
-    res.status(503).json({ ok: false, service: 'yovana-yoga-api', db: 'error', message: err.message });
+    console.error('[health] database check failed:', err);
+    res.status(503).json({ ok: false, service: 'yovana-yoga-api', db: 'error', message: 'Database unavailable.' });
   }
 };
 

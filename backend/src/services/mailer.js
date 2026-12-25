@@ -30,7 +30,7 @@ function getTransporter() {
 
 function fromAddress() {
   const from = config.smtp.from || config.smtp.user;
-  const siteName = String(settingsModel.get().site_name || 'Yovana Yog').replace(/"/g, '');
+  const siteName = String(settingsModel.get().site_name || 'Yovana Yog').replace(/[\r\n"<>]/g, '').trim() || 'Yovana Yog';
   return from.includes('<') ? from : `"${siteName}" <${from}>`;
 }
 
@@ -56,7 +56,9 @@ async function send({ to, subject, template, data, replyTo }) {
   if (!t) return { ok: false, skipped: true, error: 'SMTP is not configured' };
   try {
     const html = await render(template, data);
-    await t.sendMail({ from: fromAddress(), to, subject, html, text: htmlToText(html), replyTo });
+    const safeSubject = String(subject || '').replace(/[\r\n]+/g, ' ').trim();
+    const safeReplyTo = replyTo ? String(replyTo).replace(/[\r\n]+/g, '').trim() : undefined;
+    await t.sendMail({ from: fromAddress(), to, subject: safeSubject, html, text: htmlToText(html), replyTo: safeReplyTo });
     return { ok: true };
   } catch (err) {
     return { ok: false, error: err.message };
@@ -65,9 +67,10 @@ async function send({ to, subject, template, data, replyTo }) {
 
 /** Confirmation to the person who filled in the booking form. */
 function sendLeadConfirmation(lead) {
+  const firstName = String(lead.name || '').trim().split(/\s+/)[0] || 'there';
   return send({
     to: lead.email,
-    subject: `We received your request, ${lead.name.split(' ')[0]}`,
+    subject: `We received your request, ${firstName}`,
     template: 'lead-confirmation',
     data: { lead },
     replyTo: settingsModel.get().email || config.notifyTo || undefined,

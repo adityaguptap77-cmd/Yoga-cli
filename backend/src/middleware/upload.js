@@ -11,15 +11,15 @@ fs.mkdirSync(config.uploadDir, { recursive: true });
 // Files are held in memory, validated, and only then written to disk.
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_BYTES, files: 1, fields: 60, fieldSize: 200 * 1024 },
+  limits: { fileSize: MAX_BYTES, files: 1, fields: 60, fieldSize: 1024 * 1024 },
 });
 
 /** Detect image type from magic bytes, ignoring whatever the browser claimed. */
 function detectImageType(buf) {
   if (!buf || buf.length < 12) return null;
   if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
-  if (buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
-  if (buf.slice(0, 4).toString('ascii') === 'RIFF' && buf.slice(8, 12).toString('ascii') === 'WEBP') return 'webp';
+  if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') return 'webp';
   return null;
 }
 
@@ -38,8 +38,12 @@ function saveImage(file) {
 
 /** Remove a previously uploaded file. Only touches files inside the uploads folder. */
 function removeUpload(publicPath) {
-  if (!publicPath || !publicPath.startsWith('/uploads/')) return;
-  const file = path.join(config.uploadDir, path.basename(publicPath));
+  if (typeof publicPath !== 'string' || !publicPath.startsWith('/uploads/')) return;
+  const name = publicPath.slice('/uploads/'.length);
+  if (!name || name.includes('/') || name.includes('\\') || name === '.' || name === '..') return;
+  const root = path.resolve(config.uploadDir);
+  const file = path.resolve(root, name);
+  if (!file.startsWith(root + path.sep)) return;
   fs.promises.unlink(file).catch(() => {});
 }
 

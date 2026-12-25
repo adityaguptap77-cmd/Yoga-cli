@@ -14,8 +14,9 @@ function parseFaqs(json) {
 exports.parseFaqs = parseFaqs;
 
 exports.list = (req, res) => {
-  const category = String(req.query.category || '').slice(0, 60);
-  const requested = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const category = typeof req.query.category === 'string' ? req.query.category.slice(0, 60) : '';
+  const rawPage = typeof req.query.page === 'string' ? req.query.page : '1';
+  const requested = Math.max(1, parseInt(rawPage, 10) || 1);
   const first = blogModel.listPublished({ category, limit: PER_PAGE, offset: 0 });
   const pages = Math.max(1, Math.ceil(first.total / PER_PAGE));
   const page = Math.min(requested, pages);

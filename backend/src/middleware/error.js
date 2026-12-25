@@ -4,11 +4,20 @@ function notFound(req, res) {
 
 // eslint-disable-next-line no-unused-vars
 function errorHandler(err, req, res, next) {
-  const status = err.status || err.statusCode || 500;
+  const rawStatus = Number(err.status || err.statusCode);
+  const status = err.type === 'entity.too.large'
+    ? 413
+    : Number.isInteger(rawStatus) && rawStatus >= 400 && rawStatus <= 599
+      ? rawStatus
+      : 500;
   if (status >= 500) console.error(err);
-  const message = err.type === 'entity.too.large' ? 'That request was too large.'
-    : status >= 500 ? 'Something went wrong. Please try again.'
-      : err.message || 'Bad request.';
+  const message = err.type === 'entity.too.large'
+    ? 'That request was too large.'
+    : err.type === 'entity.parse.failed'
+      ? 'Invalid JSON request body.'
+      : status >= 500
+        ? 'Something went wrong. Please try again.'
+        : err.message || 'Bad request.';
   res.status(status).json({ ok: false, message });
 }
 

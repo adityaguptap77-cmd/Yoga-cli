@@ -12,7 +12,8 @@ exports.login = (req, res) => {
   if (!config.admin.password) {
     return res.status(503).json({ ok: false, message: 'Admin login is disabled because ADMIN_PASSWORD is not configured on the server.' });
   }
-  const { email, password } = req.body || {};
+  const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+  const { email, password } = body;
   if (!credentialsValid(email, password)) {
     return res.status(401).json({ ok: false, message: 'That email and password do not match.' });
   }

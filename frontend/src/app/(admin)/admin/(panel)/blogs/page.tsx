@@ -53,8 +53,8 @@ export default function BlogsPage() {
                     <div className="actions">
                       <Link className="btn btn-quiet btn-sm" href={`/admin/blogs/${b.id}/edit`}>Edit</Link>
                       {b.status === 'published'
-                        ? <a className="btn btn-quiet btn-sm" href={`/blog/${b.slug}`} target="_blank" rel="noopener">View</a>
-                        : <Link className="btn btn-quiet btn-sm" href={`/admin/blogs/${b.id}/preview`} target="_blank" rel="noopener">Preview</Link>}
+                        ? <a className="btn btn-quiet btn-sm" href={`/blog/${b.slug}`} target="_blank" rel="noopener noreferrer">View</a>
+                        : <Link className="btn btn-quiet btn-sm" href={`/admin/blogs/${b.id}/preview`} target="_blank" rel="noopener noreferrer">Preview</Link>}
                       {b.status === 'published'
                         ? <button className="btn btn-quiet btn-sm" type="button" onClick={() => toggle(b)}>Unpublish</button>
                         : <button className="btn btn-gold btn-sm" type="button" onClick={() => toggle(b)}>Publish</button>}

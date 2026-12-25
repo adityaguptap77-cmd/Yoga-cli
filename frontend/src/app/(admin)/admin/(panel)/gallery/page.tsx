@@ -50,8 +50,12 @@ export default function GalleryPage() {
               {items.map((item) => (
                 <tr key={item.id}>
                   <td data-label="Photo" className="gallery-admin-photo">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.image} alt="" width={100} height={72} />
+                    {item.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={item.image} alt="" width={100} height={72} />
+                    ) : (
+                      <span className="muted small" style={{ float: 'left', width: 100, height: 72, marginRight: '0.75rem', borderRadius: 8, background: '#e5ece3', display: 'grid', placeItems: 'center' }}>No photo</span>
+                    )}
                     <span><Link className="cell-title" href={`/admin/gallery/${item.id}/edit`}>{item.title}</Link><span className="muted small">{item.caption || item.alt}</span></span>
                   </td>
                   <td data-label="Category">{item.category}</td>

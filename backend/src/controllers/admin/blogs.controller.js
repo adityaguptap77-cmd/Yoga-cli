@@ -13,7 +13,13 @@ const asArray = (v) => (v === undefined || v === null ? [] : Array.isArray(v) ? 
 function readFaqs(body, errors) {
   let pairs = [];
   if (body.faqs) {
-    try { pairs = JSON.parse(body.faqs); } catch (_) { errors.push('FAQs could not be read.'); }
+    if (Array.isArray(body.faqs)) {
+      pairs = body.faqs;
+    } else if (typeof body.faqs === 'string') {
+      try { pairs = JSON.parse(body.faqs); } catch (_) { errors.push('FAQs could not be read.'); }
+    } else {
+      errors.push('FAQs could not be read.');
+    }
   } else {
     const qs = asArray(body.faq_q);
     const as = asArray(body.faq_a);
@@ -30,12 +36,13 @@ function readFaqs(body, errors) {
 }
 
 /** Validate the blog form. Returns { data, errors }. */
-function readForm(body, ignoreId = 0) {
+function readForm(rawBody, ignoreId = 0) {
+  const body = rawBody && typeof rawBody === 'object' && !Array.isArray(rawBody) ? rawBody : {};
   const errors = [];
   const title = clean(body.title, 140);
   if (title.length < 3) errors.push('Add a title (at least 3 characters).');
 
-  const content_md = String(body.content_md || '').slice(0, 200000);
+  const content_md = typeof body.content_md === 'string' ? body.content_md.slice(0, 200000) : '';
   const status = body.status === 'published' ? 'published' : 'draft';
   if (status === 'published' && content_md.trim().length < 20) errors.push('Add some article content before publishing.');
 
@@ -81,11 +88,17 @@ exports.create = (req, res) => {
     if (img.path) removeUpload(img.path);
     return res.status(422).json({ ok: false, message: errors[0], errors });
   }
-  const post = blogModel.create({
-    ...data,
-    cover_image: img.path || '',
-    published_at: data.status === 'published' ? nowSql() : null,
-  });
+  let post;
+  try {
+    post = blogModel.create({
+      ...data,
+      cover_image: img.path || '',
+      published_at: data.status === 'published' ? nowSql() : null,
+    });
+  } catch (err) {
+    if (img.path) removeUpload(img.path);
+    throw err;
+  }
   res.status(201).json({
     ok: true, post: withFaqs(post),
     message: data.status === 'published' ? 'Post published. It is now live and in the sitemap.' : 'Draft saved.',
@@ -107,11 +120,17 @@ exports.update = (req, res) => {
 
   let cover = existing.cover_image;
   if (img.path) cover = img.path;
-  else if (req.body.remove_cover === '1' || req.body.remove_cover === 'true') cover = '';
-  if (cover !== existing.cover_image) removeUpload(existing.cover_image);
+  else if (req.body && (req.body.remove_cover === '1' || req.body.remove_cover === 'true')) cover = '';
 
   const publishedAt = data.status === 'published' && !existing.published_at ? nowSql() : existing.published_at;
-  const post = blogModel.update(id, { ...data, cover_image: cover, published_at: publishedAt });
+  let post;
+  try {
+    post = blogModel.update(id, { ...data, cover_image: cover, published_at: publishedAt });
+  } catch (err) {
+    if (img.path) removeUpload(img.path);
+    throw err;
+  }
+  if (cover !== existing.cover_image) removeUpload(existing.cover_image);
   res.json({
     ok: true, post: withFaqs(post),
     message: data.status === 'published' ? 'Changes saved. The live post is updated.' : 'Draft saved.',

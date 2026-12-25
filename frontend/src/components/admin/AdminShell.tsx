@@ -35,7 +35,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="side-foot">
-          <a href="/" target="_blank" rel="noopener">View website</a>
+          <a href="/" target="_blank" rel="noopener noreferrer">View website</a>
           <button type="button" onClick={() => void logout()}>Sign out</button>
         </div>
       </aside>

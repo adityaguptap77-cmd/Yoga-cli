@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Icon from '../ui/Icon';
 import Reveal from '../ui/Reveal';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
@@ -19,6 +19,7 @@ export default function ServiceCard({
   phone?: string;
 }) {
   const [flipped, setFlipped] = useState(false);
+  const frontBtnRef = useRef<HTMLButtonElement | null>(null);
   const detailsId = `service-details-${s.slug}`;
   const wa = buildWhatsAppHref(
     whatsapp,
@@ -34,6 +35,7 @@ export default function ServiceCard({
     >
       <div className="service-flip">
         <button
+          ref={frontBtnRef}
           className="service-face service-front"
           type="button"
           aria-expanded={flipped}
@@ -86,7 +88,16 @@ export default function ServiceCard({
                 </a>
               ) : null}
             </div>
-            <button className="service-return" type="button" onClick={() => setFlipped(false)}>Back to photo</button>
+            <button
+              className="service-return"
+              type="button"
+              onClick={() => {
+                setFlipped(false);
+                window.requestAnimationFrame(() => frontBtnRef.current?.focus({ preventScroll: true }));
+              }}
+            >
+              Back to photo
+            </button>
           </div>
         </div>
       </div>

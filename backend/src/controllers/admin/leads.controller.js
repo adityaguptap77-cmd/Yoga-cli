@@ -6,8 +6,9 @@ const { csvCell, fmtDate, parsePositiveId } = require('../../utils/helpers');
 const PER_PAGE = 25;
 
 function filterFrom(query) {
+  const rawStatus = typeof query.status === 'string' ? query.status : '';
   return {
-    status: LEAD_STATUS_VALUES.includes(query.status) ? query.status : '',
+    status: LEAD_STATUS_VALUES.includes(rawStatus) ? rawStatus : '',
     q: clean(query.q, 80),
   };
 }
@@ -16,7 +17,8 @@ exports.list = (req, res) => {
   const filter = filterFrom(req.query);
   const total = leadModel.count(filter);
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
-  const page = Math.min(Math.max(1, parseInt(req.query.page, 10) || 1), pages);
+  const rawPage = typeof req.query.page === 'string' ? req.query.page : '1';
+  const page = Math.min(Math.max(1, parseInt(rawPage, 10) || 1), pages);
   res.json({
     ok: true,
     leads: leadModel.list(filter, PER_PAGE, (page - 1) * PER_PAGE),
@@ -40,9 +42,10 @@ exports.exportCsv = (req, res) => {
 exports.update = (req, res) => {
   const id = parsePositiveId(req.params.id);
   if (!id) return res.status(404).json({ ok: false, message: 'That lead no longer exists.' });
-  const status = LEAD_STATUS_VALUES.includes(req.body.status) ? req.body.status : null;
+  const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
+  const status = typeof body.status === 'string' && LEAD_STATUS_VALUES.includes(body.status) ? body.status : null;
   if (!status) return res.status(422).json({ ok: false, message: 'Choose a valid status.' });
-  if (!leadModel.update(id, status, clean(req.body.notes, 2000))) return res.status(404).json({ ok: false, message: 'That lead no longer exists.' });
+  if (!leadModel.update(id, status, clean(body.notes, 2000))) return res.status(404).json({ ok: false, message: 'That lead no longer exists.' });
   res.json({ ok: true, message: 'Lead updated.' });
 };
 

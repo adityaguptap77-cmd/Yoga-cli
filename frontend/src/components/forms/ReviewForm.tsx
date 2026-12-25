@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 
+const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}\s.'’-]{1,59}$/u;
+
 export default function ReviewForm() {
   const [rating, setRating] = useState(5);
   const [name, setName] = useState('');
@@ -18,7 +20,7 @@ export default function ReviewForm() {
     e.preventDefault();
     if (busy) return;
     setError('');
-    if (name.trim().length < 2) return setError('Please enter your name.');
+    if (!NAME_RE.test(name.trim().replace(/\s+/g, ' '))) return setError('Please enter your name (letters only, at least 2 characters).');
     if (body.trim().length < 20) return setError('Please write at least a couple of sentences (20+ characters).');
     setBusy(true);
     try {

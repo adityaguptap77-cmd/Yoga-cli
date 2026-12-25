@@ -6,7 +6,8 @@ const COOKIE = 'yy_admin';
 const SESSION_HOURS = 12;
 
 function isHttpsRequest(req) {
-  return Boolean(req && (req.secure || req.get('x-forwarded-proto') === 'https')) || config.siteUrl.startsWith('https://');
+  const proto = String((req && req.get && req.get('x-forwarded-proto')) || '').split(',')[0].trim().toLowerCase();
+  return Boolean(req && (req.secure || proto === 'https')) || config.siteUrl.startsWith('https://');
 }
 
 function cookieOptions(req) {
@@ -21,8 +22,10 @@ function cookieOptions(req) {
 
 function credentialsValid(email, password) {
   if (!config.admin.password) return false;
-  const emailOk = safeEqual(String(email || '').trim().toLowerCase(), config.admin.email);
-  const passOk = safeEqual(String(password || ''), config.admin.password);
+  if (typeof email !== 'string' || typeof password !== 'string') return false;
+  if (email.length > 254 || password.length > 256) return false;
+  const emailOk = safeEqual(email.trim().toLowerCase(), config.admin.email);
+  const passOk = safeEqual(password, config.admin.password);
   return emailOk && passOk;
 }
 
@@ -36,7 +39,7 @@ function createSession(req, res) {
 
 function destroySession(req, res) {
   const token = req.cookies && req.cookies[COOKIE];
-  if (token) sessionModel.remove(sha256(token));
+  if (typeof token === 'string' && token) sessionModel.remove(sha256(token));
   res.clearCookie(COOKIE, {
     httpOnly: true,
     sameSite: 'strict',
@@ -47,7 +50,7 @@ function destroySession(req, res) {
 
 function loadSession(req) {
   const token = req.cookies && req.cookies[COOKIE];
-  return token ? sessionModel.find(sha256(token)) : null;
+  return typeof token === 'string' && token ? sessionModel.find(sha256(token)) : null;
 }
 
 /** Gate for every admin route except login. Answers 401 as JSON so the frontend can redirect. */

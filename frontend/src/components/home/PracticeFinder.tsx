@@ -6,7 +6,7 @@ import Link from 'next/link';
 const options = [
   { key: 'body', label: 'My body needs ease', result: 'Yoga Therapy', detail: 'Gentle, personalised movement for pain, tension, recovery, or everyday stiffness.', href: '/services' },
   { key: 'mind', label: 'My mind needs quiet', result: 'Breathwork & Meditation', detail: 'Slow breathing, grounding, and stillness to help you come back to yourself.', href: '/services' },
-  { key: 'rest', label: 'I need deep rest', result: 'Sound Healing', detail: 'Lie back, listen, and let Himalayan bowls create space for a softer nervous system.', href: '/services' },
+  { key: 'rest', label: 'I need deep rest', result: 'Sound Healing', detail: 'Lie back, listen, and let Himalayan bowls create space for a softer nervous system.', href: '/services#sound-healing' },
   { key: 'women', label: 'I need support through change', result: 'Women’s Wellness', detail: 'A caring practice shaped around cycles, pregnancy, postpartum, and the season you’re in.', href: '/services' },
 ] as const;
 

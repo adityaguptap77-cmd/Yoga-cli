@@ -40,9 +40,9 @@ export default function ContactForms({
       </div>
 
       {mode === 'quick' ? (
-        <QuickEnquiryForm options={options} preselect={preselect} siteName={siteName} />
+        <QuickEnquiryForm key={`quick-${preselect}`} options={options} preselect={preselect} siteName={siteName} />
       ) : (
-        <BookingStepper options={options} preselect={preselect} siteName={siteName} />
+        <BookingStepper key={`guided-${preselect}`} options={options} preselect={preselect} siteName={siteName} />
       )}
     </div>
   );
