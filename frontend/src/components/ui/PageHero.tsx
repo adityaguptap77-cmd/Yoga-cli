@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import BreathOrb from '@/components/home/BreathOrb';
 
 export default function PageHero({
   eyebrow,
@@ -21,9 +20,7 @@ export default function PageHero({
           <h1>{title}</h1>
           {lede ? <p className="lede">{lede}</p> : null}
         </div>
-        <div className="page-hero-breath" aria-label="Guided breathing pause">
-          <BreathOrb />
-        </div>
+        <div className="page-hero-mark" aria-hidden="true"><span>ॐ</span><i /><i /><i /></div>
       </div>
     </section>
   );

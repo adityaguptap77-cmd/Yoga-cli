@@ -52,6 +52,7 @@ export default function BreathOrb() {
         <div className="breath-orb">
           <div className="breath-inner">
             <span className="breath-deva" lang="hi">श्वास</span>
+            <span className="breath-name">SHWAS</span>
             <span className="breath-label">{phase.text}</span>
             <span className="breath-count">{running ? left : ''}</span>
           </div>
